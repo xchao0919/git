@@ -1,54 +1,32 @@
-/* ============================================================================
- * 学习通 / 超星 课件（PPT）下载脚本  —— 浏览器控制台版 v1.0
- * ----------------------------------------------------------------------------
- * 原理：学习通每个课件附件都有一个 32 位 objectid。页面虽然没有"下载"按钮，
- *       但 /ananas/status/{objectid} 这个接口会返回该附件的原始文件（pptx/pdf/
- *       docx）直链，脚本就是把这个过程自动化。
- *
- * 用法：
- *   1. 在浏览器里正常打开学习通的「章节学习」页面（能看到 PPT 的那一页）。
- *   2. 按 F12 → 选中 Console（控制台）标签。
- *   3. 把本文件全部内容粘贴进去，回车。
- *   4. 脚本会自动找到本页所有课件并列出来，然后逐个下载。
- *
- * 常用命令（粘贴之后可直接在控制台输入）：
- *   CX.help()            查看所有命令
- *   CX.list()            重新扫描并列出本页课件（不下载）
- *   CX.get(0)            只下载列表里的第 0 个
- *   CX.all()             下载列表里的全部（默认已自动执行）
- *   CX.raw(0)            打印第 0 个课件的接口原始返回，排查问题用
- *   CX.pdf()             PPT 被锁死时的兜底：把当前页幻灯片图片合成一个 PDF
- *   CX.auto()            整门课逐章自动下载（会连续跳转页面，见下方说明）
- *   CX.autoStop()        停止整门课自动下载
- *
- * 说明：
- *   - 只下载你本人已选课程的资料，用于个人学习备份，请勿二次传播。
- *   - 若浏览器提示"是否允许下载多个文件"，选择允许。
- * ========================================================================== */
+/* 学习通课件选择下载 v1.1.0：默认只扫描，仅下载用户勾选且允许保存的附件。 */
 
 (() => {
   'use strict';
+
+  // 防止重复注入（有些页面会二次加载）
+  if (window.__CXDL_LOADED__) return;
+  window.__CXDL_LOADED__ = true;
 
   // ==========================================================================
   // 0. 配置
   // ==========================================================================
   const CFG = {
-    delay: 900,          // 每个文件之间的间隔（毫秒），太快容易被限流
-    chapterPrefix: true, // 文件名前是否加上章节名，方便整理
+    chapterPrefix: true,  // 文件名前加章节名，方便整理
+    delay: 900,           // 每个文件间隔（毫秒）
+    waitSec: 25,          // 等待课件 iframe 加载的最长秒数
   };
 
-  const LS_QUEUE = 'cxdl_queue_v1'; // 整门课自动下载的进度
+  const K_DONE = 'cxdl_done_v1'; // 已下载记录 { objectid: {name, ts} }
 
   // ==========================================================================
   // 1. 小工具
   // ==========================================================================
-  const TAG = '%c[课件下载]';
+  const TAG = '%c[课件]';
   const CSS = 'color:#0969da;font-weight:bold';
   const log = (...a) => console.log(TAG, CSS, ...a);
   const warn = (...a) => console.warn(TAG, ...a);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  /** 文件名净化：去掉 Windows / macOS 不允许的字符 */
   const safeName = (s) =>
     String(s || '')
       .replace(/[\\/:*?"<>|\r\n\t]/g, '_')
@@ -56,7 +34,6 @@
       .trim()
       .slice(0, 110) || '课件';
 
-  /** 补全成绝对地址，并尽量升级到 https */
   function absUrl(u) {
     if (!u || typeof u !== 'string') return '';
     let s = u.trim().replace(/\\\//g, '/');
@@ -66,7 +43,6 @@
     return s;
   }
 
-  /** 把 JSON 里所有像 URL 的字符串都抠出来（带上它的字段名，便于打分） */
   function collectUrls(obj) {
     const out = [];
     const seen = new Set();
@@ -85,7 +61,6 @@
     return out;
   }
 
-  /** 给候选地址打分，挑最可能是"原始课件"的那个 */
   function pickBest(cands, filename) {
     if (!cands.length) return null;
     const wantExt = (String(filename).match(/\.([a-z0-9]{2,5})$/i) || [])[1];
@@ -93,21 +68,20 @@
     const score = (c) => {
       const u = c.url.toLowerCase();
       let s = 0;
-      if (want && u.includes('.' + want)) s += 100;      // 扩展名和文件名一致
-      if (/\.(pptx|ppt|docx|doc|xlsx|xls|zip|rar|7z)$/.test(u)) s += 60; // 办公文档原件
-      if (/\.pdf($|\?)/.test(u)) s += 25;                // 转码版 PDF
+      if (want && u.includes('.' + want)) s += 100;
+      if (/\.(pptx|ppt|docx|doc|xlsx|xls|zip|rar|7z)$/.test(u)) s += 60;
+      if (/\.pdf($|\?)/.test(u)) s += 25;
       if (c.key === 'download') s += 45;
       if (c.key === 'downpath') s += 40;
-      if (c.key === 'pdf') s += 8;                       // 优先级低于原件
+      if (c.key === 'pdf') s += 8;
       if (c.key === 'http') s += 5;
       if (/star3\/origin/i.test(u)) s += 12;
-      if (/\.(png|jpe?g|gif|webp)($|\?)/.test(u)) s -= 80; // 单张切片图，最次
+      if (/\.(png|jpe?g|gif|webp)($|\?)/.test(u)) s -= 80;
       return s;
     };
     return cands.slice().sort((a, b) => score(b) - score(a))[0];
   }
 
-  /** 触发浏览器下载一个 Blob */
   function saveBlob(blob, filename) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -121,7 +95,55 @@
   }
 
   // ==========================================================================
-  // 2. 找出页面里所有的 iframe 窗口（课件通常在两层 iframe 里）
+  // 2. 已下载记录（避免每次刷新重复下载）
+  // ==========================================================================
+  function loadDone() {
+    try {
+      return JSON.parse(localStorage.getItem(K_DONE) || '{}');
+    } catch (e) {
+      return {};
+    }
+  }
+  function saveDone(obj) {
+    try {
+      // 只保留最近 2000 条，防止无限增长
+      const keys = Object.keys(obj);
+      if (keys.length > 2000) {
+        keys.sort((a, b) => (obj[a].ts || 0) - (obj[b].ts || 0));
+        for (const k of keys.slice(0, keys.length - 2000)) delete obj[k];
+      }
+      localStorage.setItem(K_DONE, JSON.stringify(obj));
+    } catch (e) {
+      /* 隐私模式下可能写不了，忽略 */
+    }
+  }
+  const falseFlag = v => v === false || v === 0 || /^(?:false|0|no)$/i.test(String(v));
+  const trueFlag = v => v === true || v === 1 || /^(?:true|1|yes)$/i.test(String(v));
+  function restricted(obj, depth=0) {
+    if (!obj || typeof obj !== 'object' || depth>7) return false;
+    for (const [name,value] of Object.entries(obj)) {
+      const key=name.replace(/[_-]/g,'').toLowerCase();
+      if (value!=null && (['allowdownload','candownload','downloadable','downloadallowed','permitdownload'].includes(key)&&falseFlag(value) ||
+          ['nodownload','forbiddownload','downloadforbidden','downloadrestricted','previewonly','onlypreview'].includes(key)&&trueFlag(value))) return true;
+      if (value && typeof value==='object' && restricted(value,depth+1)) return true;
+    }
+    return false;
+  }
+  function domRestricted(el) {
+    return ['data-allow-download','data-candownload','data-can-download','data-downloadable'].some(k=>el.hasAttribute(k)&&falseFlag(el.getAttribute(k))) ||
+      ['data-no-download','data-preview-only','data-download-restricted'].some(k=>el.hasAttribute(k)&&trueFlag(el.getAttribute(k)));
+  }
+  function isDone(oid) {
+    return !!loadDone()[oid];
+  }
+  function markDone(oid, name) {
+    const d = loadDone();
+    d[oid] = { name, ts: Date.now() };
+    saveDone(d);
+  }
+
+  // ==========================================================================
+  // 3. 找课件
   // ==========================================================================
   function collectWindows(root) {
     const list = [];
@@ -134,7 +156,7 @@
       list.push(w);
       let n = 0;
       try {
-        n = w.frames.length; // 跨域时会直接抛错
+        n = w.frames.length;
       } catch (e) {
         continue;
       }
@@ -142,18 +164,13 @@
         try {
           queue.push(w.frames[i]);
         } catch (e) {
-          /* 忽略跨域 iframe */
+          /* 跨域 */
         }
       }
     }
     return list;
   }
 
-  // ==========================================================================
-  // 3. 发现课件
-  // ==========================================================================
-
-  /** 3.1 首选：课件播放器 iframe 上的 attachments 数组（含 objectid 和真实文件名） */
   function fromAttachments() {
     const out = [];
     for (const w of collectWindows(window)) {
@@ -172,19 +189,16 @@
         out.push({
           objectid: String(oid).toLowerCase(),
           name: p.name || p.filename || p.title || '',
-          pagenum: p.pagenum || p.page || '',
           from: 'attachments',
+          restricted: restricted(item) || restricted(p),
         });
       }
     }
     return out;
   }
 
-  /** 3.2 兜底：从 DOM / iframe 地址里正则扒 objectid（资料列表页常用） */
   function fromDom() {
     const out = [];
-
-    // 带 objectid 的链接，顺便拿到标题
     for (const w of collectWindows(window)) {
       let doc;
       try {
@@ -196,20 +210,20 @@
       for (const a of doc.querySelectorAll('a[href*="objectid"], a[data-objectid], [data-objectid]')) {
         const oid =
           (a.getAttribute('data-objectid') || '').toLowerCase() ||
-          (a.href.match(/objectid=([a-f0-9]{32})/i) || [])[1]?.toLowerCase();
+          (String(a.href || '').match(/objectid=([a-f0-9]{32})/i) || [])[1]?.toLowerCase();
         if (!oid) continue;
-        const name = (a.innerText || a.textContent || a.title || '').trim().slice(0, 100);
-        out.push({ objectid: oid, name, from: 'dom' });
+        out.push({
+          objectid: oid,
+          name: (a.innerText || a.textContent || a.title || '').trim().slice(0, 100),
+          from: 'dom',
+          restricted: domRestricted(a),
+        });
       }
-
-      // iframe 地址里带的 objectid
       for (const f of doc.querySelectorAll('iframe[src*="objectid"]')) {
         const oid = (f.src.match(/objectid=([a-f0-9]{32})/i) || [])[1];
-        if (oid) out.push({ objectid: oid.toLowerCase(), name: '', from: 'iframe' });
+        if (oid) out.push({ objectid: oid.toLowerCase(), name: '', from: 'iframe', restricted: domRestricted(f) });
       }
     }
-
-    // 最后再来一遍整页 HTML 正则，覆盖挂在 JS 变量 / 属性里的情况
     try {
       const html = document.documentElement.outerHTML;
       for (const m of html.matchAll(/objectid.{0,4}?([a-f0-9]{32})/gi)) {
@@ -218,7 +232,6 @@
     } catch (e) {
       /* ignore */
     }
-
     return out;
   }
 
@@ -226,19 +239,17 @@
     const map = new Map();
     for (const f of list) {
       const prev = map.get(f.objectid);
-      if (!prev || (!prev.name && f.name)) map.set(f.objectid, { ...prev, ...f, name: f.name || prev.name });
+      if (!prev || (!prev.name && f.name)) {
+        map.set(f.objectid, { ...prev, ...f, restricted: !!(f.restricted || prev?.restricted), name: f.name || (prev && prev.name) || '' });
+      } else if (f.restricted) {
+        prev.restricted = true;
+      }
     }
     return [...map.values()];
   }
 
-  /** 扫描本页所有课件 */
-  function scan() {
-    const attach = fromAttachments();
-    const dom = fromDom();
-    // iframe 的 attachments 是精确清单；已有它时，丢掉最不可靠的"整页正则"结果，
-    // 免得列表里混进一堆无关的 objectid，下载时一个个失败。
-    const pool = attach.length ? [...attach, ...dom.filter((f) => f.from !== 'regex')] : [...attach, ...dom];
-    const files = dedupe(pool);
+  function finalize(list) {
+    const files = dedupe(list);
     files.forEach((f, i) => {
       f.index = i;
       if (!f.name) f.name = '课件_' + f.objectid.slice(0, 8);
@@ -246,9 +257,21 @@
     return files;
   }
 
+  function scan() {
+    const attach = fromAttachments();
+    const dom = fromDom();
+    const pool = attach.length ? [...attach, ...dom.filter((f) => f.from !== 'regex')] : [...attach, ...dom];
+    return finalize(pool);
+  }
+
   // ==========================================================================
-  // 4. objectid -> 真实下载地址
+  // 4. 接口 -> 真实地址
   // ==========================================================================
+  function getFid() {
+    const m = document.cookie.match(/(?:^|;\s*)fid=([^;]+)/);
+    return m ? m[1] : '';
+  }
+
   async function fetchStatus(objectid) {
     const urls = [
       `/ananas/status/${objectid}?flag=normal&_dc=${Date.now()}`,
@@ -263,67 +286,31 @@
         if (!text.trim()) continue;
         const json = JSON.parse(text);
         if (!json || !Object.keys(json).length) continue;
-        // 已经有可用文件地址就直接用；否则先存着，再试下一个地址
+        if (restricted(json)) return json;
         const usable = collectUrls(json).some((c) => !/\/ananas\/status\//i.test(c.url));
         if (usable) return json;
         if (!fallback) fallback = json;
       } catch (e) {
-        /* 换下一个 */
+        /* next */
       }
     }
     return fallback;
   }
 
-  /** 从 cookie / 页面里找 fid（部分账号需要），找不到就算了 */
-  function getFid() {
-    const m = document.cookie.match(/(?:^|;\s*)fid=([^;]+)/);
-    return m ? m[1] : '';
-  }
-
-  /** 解析出 { url, name, objectid } */
   async function resolve(file) {
+    if (file.restricted || file.from==='regex') throw new Error('权限限制或来源未确认');
     const json = await fetchStatus(file.objectid);
-    if (!json) throw new Error('接口无返回（objectid 可能不属于本页，或需要重新登录）');
-
-    const cands = collectUrls(json).filter(
-      (c) => !/\/ananas\/status\//i.test(c.url) // 别把接口自己当成文件
-    );
+    if (restricted(json)) { file.restricted=true; throw new Error('平台限制下载（仅预览）'); }
+    if (!json) throw new Error('接口无返回（可能需要重新登录）');
+    const cands = collectUrls(json).filter((c) => !/\/ananas\/status\//i.test(c.url));
     const best = pickBest(cands, file.name);
-    if (!best) throw new Error('接口返回里没有找到可用文件地址：' + JSON.stringify(json).slice(0, 200));
-
-    // 文件名没扩展名就用地址里的补上
+    if (!best) throw new Error('没有可用文件地址');
     let name = file.name;
     if (!/\.[a-z0-9]{2,5}$/i.test(name)) {
       const ext = (best.url.match(/\.([a-z0-9]{2,5})(?:\?|$)/i) || [])[1];
       if (ext) name = name + '.' + ext;
     }
-    return { ...file, name, url: best.url, key: best.key, status: json };
-  }
-
-  // ==========================================================================
-  // 5. 下载
-  // ==========================================================================
-  async function downloadOne(file) {
-    const info = await resolve(file);
-    const prefix = CFG.chapterPrefix && chapterTitle() ? chapterTitle() + '_' : '';
-    const filename = safeName(prefix + info.name);
-
-    try {
-      const r = await fetch(info.url, { credentials: 'omit' });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const type = r.headers.get('content-type') || '';
-      if (/text\/html/i.test(type)) throw new Error('返回的是网页而不是文件（多半是链接过期）');
-      const blob = await r.blob();
-      if (blob.size < 2048) throw new Error('文件只有 ' + blob.size + ' 字节，不像是课件');
-      saveBlob(blob, filename);
-      log(`✅ ${filename}  (${(blob.size / 1024 / 1024).toFixed(2)} MB, 来自 ${info.key})`);
-      return true;
-    } catch (e) {
-      // 跨域被拦时退而求其次：新标签页打开，自己 Ctrl+S
-      warn(`⚠️ 直接抓取失败，改在新标签页打开：${filename}\n    原因：${e.message}\n    请在打开的页面里按 Ctrl+S 另存。`);
-      window.open(info.url, '_blank');
-      return false;
-    }
+    return { ...file, name, url: best.url, key: best.key };
   }
 
   function chapterTitle() {
@@ -336,398 +323,198 @@
     return '';
   }
 
-  function currentChapterId() {
-    return new URLSearchParams(location.search).get('chapterId') || '';
-  }
-
   // ==========================================================================
-  // 6. 兜底：幻灯片图片 -> PDF
-  //    有些老师的 PPT 被"锁住"，接口只给转码图片。这里把图片读进 canvas，
-  //    重新压成 JPEG，再手工拼一个 PDF（不依赖任何第三方库）。
+  // 5. 下载
   // ==========================================================================
-  function collectSlideImages() {
-    const order = [];            // 按页面先后来记录，顺序不能乱
-    const best = new Map();      // 同一张图的不同尺寸，只留最大的那份
-    const keyOf = (src) =>
-      src
-        .split('?')[0]
-        .replace(/_\d+x\d+(?=\.)/i, '')   // 去掉 xxx_300x200.png 这种缩略图尺寸后缀
-        .replace(/_(s|m|l|sm|thumb)(?=\.)/i, '')
-        .toLowerCase();
-
-    for (const w of collectWindows(window)) {
-      let imgs;
-      try {
-        imgs = w.document.images;
-      } catch (e) {
-        continue;
-      }
-      if (!imgs) continue;
-      for (const im of imgs) {
-        const src = im.currentSrc || im.src || '';
-        if (!src) continue;
-        if (!/star3\/origin|ananas/i.test(src)) continue;
-        if (!/\.(png|jpe?g|webp|gif)(\?|$)/i.test(src)) continue;
-        const key = keyOf(src);
-        const prev = best.get(key);
-        if (!prev) {
-          order.push(key);
-          best.set(key, { url: src, w: im.naturalWidth || 0 });
-        } else if ((im.naturalWidth || 0) > prev.w) {
-          best.set(key, { url: src, w: im.naturalWidth || 0 });
-        }
-      }
-    }
-    return order.map((k) => best.get(k).url);
-  }
-
-  async function imageToJpeg(url, maxWidth = 2400) {
-    const r = await fetch(url, { credentials: 'omit' });
-    if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url);
-    const blob = await r.blob();
-    const objUrl = URL.createObjectURL(blob);
-    const img = new Image();
+  async function downloadOne(file, onStatus) {
+    const set = (s) => onStatus && onStatus(s);
+    set('解析中…');
+    let info;
     try {
-      await new Promise((res, rej) => {
-        img.onload = res;
-        img.onerror = () => rej(new Error('图片解码失败'));
-        img.src = objUrl;
-      });
-      const scale = Math.min(1, maxWidth / img.naturalWidth);
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.naturalWidth * scale);
-      c.height = Math.round(img.naturalHeight * scale);
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(0, 0, c.width, c.height);
-      ctx.drawImage(img, 0, 0, c.width, c.height);
-      const b64 = c.toDataURL('image/jpeg', 0.88).split(',')[1];
-      const bin = atob(b64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return { bytes, w: c.width, h: c.height };
-    } finally {
-      URL.revokeObjectURL(objUrl);
-    }
-  }
-
-  /** 极简 PDF 生成器：一页一张 JPEG，页面按图片比例 */
-  function buildPdf(images) {
-    const enc = new TextEncoder();
-    const parts = [];
-    let pos = 0;
-    const put = (x) => {
-      const b = typeof x === 'string' ? enc.encode(x) : x;
-      parts.push(b);
-      pos += b.length;
-      return pos;
-    };
-    const offsets = {};
-
-    put('%PDF-1.4\n');
-    offsets[1] = pos;
-    put('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-
-    const n = images.length;
-    const kids = images.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
-    offsets[2] = pos;
-    put(`2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${n} >>\nendobj\n`);
-
-    images.forEach((im, i) => {
-      const pageNo = 3 + i * 3;
-      const contentNo = pageNo + 1;
-      const imageNo = pageNo + 2;
-      const PW = 960;
-      const PH = Math.round((960 * im.h) / im.w);
-
-      offsets[pageNo] = pos;
-      put(
-        `${pageNo} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] ` +
-          `/Resources << /XObject << /Im0 ${imageNo} 0 R >> >> /Contents ${contentNo} 0 R >>\nendobj\n`
-      );
-
-      const content = `q\n${PW} 0 0 ${PH} 0 0 cm\n/Im0 Do\nQ\n`;
-      offsets[contentNo] = pos;
-      put(`${contentNo} 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
-
-      offsets[imageNo] = pos;
-      put(
-        `${imageNo} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} ` +
-          `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`
-      );
-      put(im.bytes);
-      put('\nendstream\nendobj\n');
-    });
-
-    const xrefPos = pos;
-    const total = 2 + n * 3 + 1; // 对象总数 + 1（含 0 号空闲对象）
-    let xref = `xref\n0 ${total}\n0000000000 65535 f \n`;
-    for (let i = 1; i <= 2 + n * 3; i++) {
-      xref += String(offsets[i] || 0).padStart(10, '0') + ' 00000 n \n';
-    }
-    put(xref);
-    put(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
-
-    return new Blob(parts, { type: 'application/pdf' });
-  }
-
-  async function slidesToPdf() {
-    const urls = collectSlideImages();
-    if (!urls.length) {
-      warn('当前页没找到幻灯片图片。请先把 PPT 翻到最后一页再试（让所有页都加载过），或用 CX.raw() 看接口返回。');
-      return;
-    }
-    log(`找到 ${urls.length} 张幻灯片图片，开始合成 PDF（页数多时请耐心等待）…`);
-    const pages = [];
-    for (let i = 0; i < urls.length; i++) {
-      try {
-        pages.push(await imageToJpeg(urls[i]));
-        log(`  已处理 ${i + 1}/${urls.length}`);
-      } catch (e) {
-        warn(`  第 ${i + 1} 张失败，跳过：${e.message}`);
-      }
-    }
-    if (!pages.length) {
-      warn('没有一张图片能取到，多半是跨域限制。可改用截图工具或 CX.urls() 手动保存。');
-      return;
-    }
-    const name = safeName((chapterTitle() || '课件') + '.pdf');
-    saveBlob(buildPdf(pages), name);
-    log(`✅ 已生成 ${name}（${pages.length} 页）`);
-  }
-
-  // ==========================================================================
-  // 7. 整门课自动下载
-  // ==========================================================================
-  function harvestChapters() {
-    const tree = document.querySelector('#coursetree');
-    if (!tree) return [];
-    const out = [];
-    const seen = new Set();
-    for (const node of tree.querySelectorAll('[id^="cur"]')) {
-      const m = node.id.match(/^cur(\d+)$/);
-      if (!m) continue;
-      if (seen.has(m[1])) continue;
-      seen.add(m[1]);
-      const el = node.querySelector('.articlename,.chapterText,.chapterName,span[title]') || node;
-      const title = (el.getAttribute('title') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50);
-      out.push({ id: m[1], title });
-    }
-    return out;
-  }
-
-  function chapterUrl(id) {
-    const q = new URLSearchParams(location.search);
-    const p = new URLSearchParams();
-    p.set('chapterId', id);
-    ['courseId', 'clazzid', 'cpi', 'enc'].forEach((k) => {
-      if (q.get(k)) p.set(k, q.get(k));
-    });
-    p.set('mooc2', '1');
-    p.set('hidetype', '0');
-    return location.origin + '/mycourse/studentstudy?' + p.toString();
-  }
-
-  function getQueue() {
-    try {
-      return JSON.parse(localStorage.getItem(LS_QUEUE) || 'null');
+      info = await resolve(file);
     } catch (e) {
-      return null;
+      set('失败');
+      throw e;
     }
-  }
-  function setQueue(q) {
-    if (q) localStorage.setItem(LS_QUEUE, JSON.stringify(q));
-    else localStorage.removeItem(LS_QUEUE);
-  }
 
-  async function autoRun() {
-    const q = getQueue();
-    const cid = currentChapterId();
-    if (!q || !q.queue) return false;
-    if (q.queue[0] !== cid) return false; // 还没跳到目标章节
-    q.queue.shift();
-    setQueue(q);
-    log(`整门课自动下载：处理当前章节（剩余 ${q.queue.length} 个）…`);
-    await sleep(1500);
-    const files = scan();
-    for (const f of files) {
-      await downloadOne(f).catch((e) => warn('失败：' + e.message));
-      await sleep(CFG.delay);
-    }
-    if (!q.queue.length) {
-      setQueue(null);
-      log('🎉 整门课下载完毕。');
+    if (!current()) return false;
+    const prefix = CFG.chapterPrefix && chapterTitle() ? chapterTitle() + '_' : '';
+    const filename = safeName(prefix + info.name);
+
+    try {
+      set('下载中…');
+      const r = await fetch(info.url, { credentials: 'omit' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const type = r.headers.get('content-type') || '';
+      if (/text\/html/i.test(type)) throw new Error('返回网页而非文件（链接可能过期）');
+      const blob = await r.blob();
+      if (blob.size < 2048) throw new Error('文件只有 ' + blob.size + ' 字节');
+      saveBlob(blob, filename);
+      markDone(info.objectid, filename);
+      set('✓');
+      log(`✅ ${filename}  (${(blob.size / 1024 / 1024).toFixed(2)} MB)`);
       return true;
+    } catch (e) {
+      set('失败');
+      warn(`⚠️ ${filename}：${e.message}`);
+      // No fallback download from a preview or inaccessible link.
+      return false;
     }
-    await sleep(2500);
-    location.replace(chapterUrl(q.queue[0]));
-    return true;
   }
 
-  function startAuto() {
-    if (getQueue()) {
-      warn('已有进行中的任务，可先执行 CX.autoStop() 取消。');
-      return;
-    }
-    const chapters = harvestChapters();
-    if (!chapters.length) {
-      warn('没在页面上找到章节目录（#coursetree）。请在"章节"学习页的目录栏可见时执行。');
-      return;
-    }
-    const cid = currentChapterId();
-    const queue = chapters.map((c) => c.id).filter((id) => id !== cid);
-    setQueue({ queue, startedAt: Date.now() });
-    log(`共 ${chapters.length} 个章节，开始自动跳转下载。中途想停请执行 CX.autoStop()。`);
-    log('⚠️ 浏览器若提示"允许下载多个文件"请选择允许。');
-    autoRun();
+  // Shared explicit selection UI: no saved selections and no implicit downloads.
+  function makeSelection(key, eligible) {
+    const chosen = new Set();
+    return {
+      reset() { chosen.clear(); },
+      has(f) { return chosen.has(key(f)); },
+      toggle(f, value) {
+        if (!f || !eligible(f)) return;
+        if (value) chosen.add(key(f)); else chosen.delete(key(f));
+      },
+      select(rows, indexes) {
+        chosen.clear();
+        for (const i of indexes) if (Number.isInteger(i) && i >= 0 && i < rows.length) this.toggle(rows[i], true);
+      },
+      all(rows, filter = () => true) {
+        chosen.clear();
+        for (const f of rows) if (filter(f)) this.toggle(f, true);
+      },
+      invert(rows) { for (const f of rows) if (eligible(f)) this.toggle(f, !this.has(f)); },
+      todo(rows) { return rows.filter(f => eligible(f) && this.has(f)); },
+    };
   }
-
-  // ==========================================================================
-  // 8. 对外接口
-  // ==========================================================================
-  let cache = [];
-
-  const CX = {
-    /** 重新扫描本页课件 */
-    list() {
-      cache = scan();
-      if (!cache.length) {
-        warn('本页没找到课件。确认：① 已登录 ② 打开的是能显示 PPT 的章节页 ③ 等页面完全加载后重试。');
-        return [];
+  function makePicker(o) {
+    const selection = makeSelection(o.key, o.eligible);
+    let host, root, panel, list, tip, bulk, count, selectAllButton, clearButton, invertButton, docsButton, scanButton, resetButton;
+    const canChange = () => !o.busy() && o.current();
+    function change(fn) { if (canChange()) { fn(); render(); } }
+    function node(tag, text, cls) {
+      const el = document.createElement(tag);
+      if (text !== undefined) el.textContent = text;
+      if (cls) el.className = cls;
+      return el;
+    }
+    function btn(label, click) { const b = node('button', label); b.type = 'button'; b.onclick = click; return b; }
+    function mount() {
+      if (host && document.documentElement.contains(host)) return;
+      host = node('div'); host.id = o.id;
+      root = host.attachShadow({mode:'open'});
+      const style = node('style', `
+        :host{all:initial;position:fixed;right:16px;bottom:16px;z-index:2147483647;font:13px/1.5 sans-serif;color:#24292f}
+        *{box-sizing:border-box} button{font:inherit;padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#24292f;cursor:pointer}
+        button:disabled,input:disabled{opacity:.45;cursor:not-allowed}.pill,.primary{background:#0969da;color:#fff;border-color:#0969da}
+        .panel{width:390px;max-width:calc(100vw - 32px);max-height:75vh;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 8px 28px #0003;display:flex;flex-direction:column}
+        .panel[hidden]{display:none}.heading,.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px;border-bottom:1px solid #e5e7eb}.heading b{flex:1}
+        .tip{padding:8px 10px;color:#475569}.list{overflow:auto;min-height:48px;max-height:44vh}
+        .row{display:flex;align-items:flex-start;gap:7px;padding:9px 10px;border-bottom:1px solid #eee}
+        .details{flex:1;min-width:0;word-break:break-word}.sub{display:block;color:#64748b;font-size:11px}
+        .footer{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid #e5e7eb}.footer .primary{flex:1}
+      `);
+      const pill = btn('课件选择（0）', () => { panel.hidden = !panel.hidden; }); pill.className='pill'; count=pill;
+      panel=node('section',undefined,'panel'); panel.hidden=true;
+      const heading=node('div',undefined,'heading'); heading.append(node('b',o.title),btn('关闭',()=>{panel.hidden=true;}));
+      tip=node('div','','tip');
+      const toolbar=node('div',undefined,'toolbar');
+      selectAllButton=btn('全选',()=>change(()=>selection.all(o.files())));
+      clearButton=btn('取消全选',()=>change(()=>selection.reset()));
+      invertButton=btn('反选',()=>change(()=>selection.invert(o.files())));
+      scanButton=btn('重新扫描',()=>o.scan());
+      resetButton=btn('清空下载记录',()=>o.reset());
+      toolbar.append(selectAllButton,clearButton,invertButton);
+      if(o.docs){docsButton=btn('选文档',()=>change(()=>selection.all(o.files(),o.docs)));toolbar.append(docsButton);}
+      toolbar.append(scanButton);
+      list=node('div',undefined,'list');
+      const footer=node('div',undefined,'footer');bulk=btn('下载所选（0）',()=>o.download(selection.todo(o.files())));bulk.className='primary';
+      footer.append(resetButton,bulk);
+      panel.append(heading,tip,toolbar,list,footer);root.append(style,pill,panel);
+      document.documentElement.appendChild(host);
+    }
+    function render() {
+      mount();
+      const rows=o.files(), active=canChange(), n=active?selection.todo(rows).length:0;
+      count.textContent='课件选择（'+rows.length+'）';
+      tip.textContent='共 '+rows.length+' 个附件，已选 '+n+' 个。仅勾选并点击后才下载；仅预览/未确认权限不可选。';
+      bulk.textContent=o.busy()?'处理中…':'下载所选（'+n+'）';bulk.disabled=!active||!n;
+      scanButton.disabled=o.busy();resetButton.disabled=!active;
+      for(const el of [selectAllButton,clearButton,invertButton,docsButton].filter(Boolean))el.disabled=!active;
+      const oldTop=list.scrollTop;
+      list.replaceChildren();
+      if(!rows.length)list.append(node('div','尚无附件，请扫描当前页面。','tip'));
+      for(const f of rows){
+        const row=node('div',undefined,'row');
+        const checkbox=node('input');checkbox.type='checkbox';checkbox.checked=o.eligible(f)&&selection.has(f);
+        checkbox.disabled=!active||!o.eligible(f);checkbox.setAttribute('aria-label','选择 '+f.name);
+        checkbox.onchange=()=>change(()=>selection.toggle(f,checkbox.checked));
+        const details=node('label',f.name,'details');details.title=f.name;details.onclick=()=>{if(!checkbox.disabled)checkbox.click();};
+        details.append(node('span',o.status(f),'sub'));
+        const single=btn('下载',()=>o.download([f]));single.disabled=checkbox.disabled;
+        row.append(checkbox,details,single);list.append(row);
       }
-      console.table(
-        cache.map((f) => ({ '#': f.index, 文件名: f.name, objectid: f.objectid, 来源: f.from }))
-      );
-      return cache;
-    },
-
-    /** 下载第 i 个 */
-    async get(i) {
-      if (!cache.length) CX.list();
-      const f = cache[i];
-      if (!f) {
-        warn('序号无效，先执行 CX.list() 看看有哪些。');
-        return;
-      }
-      return downloadOne(f);
-    },
-
-    /** 下载全部 */
-    async all() {
-      if (!cache.length) CX.list();
-      if (!cache.length) return;
-      log(`开始下载 ${cache.length} 个文件…`);
-      let ok = 0;
-      for (const f of cache) {
-        try {
-          if (await downloadOne(f)) ok++;
-        } catch (e) {
-          warn(`❌ ${f.name}：${e.message}`);
-        }
+      list.scrollTop=oldTop;
+    }
+    return {render,open(){render();panel.hidden=false;},reset(){selection.reset();},selected(){return selection.todo(o.files());},
+      select(...indexes){change(()=>selection.select(o.files(),indexes));},all(filter){change(()=>selection.all(o.files(),filter));},
+      clear(){change(()=>selection.reset());},invert(){change(()=>selection.invert(o.files()));}};
+  }
+  let files=[],page=null,scanning=false,busy=false;
+  const eligible=f=>!!f&&!f.restricted&&f.from!=='regex'&&!f.submitted&&!isDone(f.objectid);
+  const current=()=>page===location.href;
+  const status=f=>f.restricted?'仅预览/权限限制':f.from==='regex'?'来源未确认':(f.submitted||isDone(f.objectid))?'已下载':f.progress||'待选择';
+  const picker=makePicker({id:'cxdl-host',title:'学习通课件选择',key:f=>f.objectid,eligible,status,files:()=>files,
+    busy:()=>scanning||busy,current,scan:()=>refresh(),reset:()=>reset(),download:todo=>download(todo)});
+  async function waitForFiles() {
+    const start=Date.now(), deadline=start+CFG.waitSec*1000;
+    while(Date.now()<deadline){
+      if(fromAttachments().length) return scan();
+      if(Date.now()-start>8000){const rows=scan();if(rows.length)return rows;}
+      await sleep(800);
+    }
+    return scan();
+  }
+  async function refresh() {
+    if(scanning||busy) return files;
+    const url=location.href; scanning=true;page=null;files=[];picker.reset();picker.render();
+    try{
+      const rows=await waitForFiles();
+      if(location.href!==url)return [];
+      files=rows;page=url;log('扫描完成：'+files.length+' 个课件；请自行勾选。');
+      return files;
+    }finally{
+      scanning=false;picker.render();
+      if(location.href!==url) refresh();
+    }
+  }
+  async function download(todo=picker.selected()) {
+    if(busy||scanning||!current())return warn('请先扫描当前页面。');
+    const selected=todo.filter(f=>files.includes(f)&&eligible(f));
+    if(!selected.length)return log('未选择可下载课件。');
+    const url=page;busy=true;picker.render();
+    let ok=0;
+    try{
+      for(const f of selected){
+        if(location.href!==url) break;
+        try{if(await downloadOne(f,s=>{f.progress=s;picker.render();})){f.submitted=true;ok++;}}
+        catch(e){f.progress='失败';warn(f.name+'：'+e.message);}
         await sleep(CFG.delay);
       }
-      log(`完成：成功 ${ok}/${cache.length}。若有失败，看上面黄色提示。`);
-    },
-
-    /** 查看某个课件的接口原始返回 */
-    async raw(i = 0) {
-      if (!cache.length) CX.list();
-      const f = cache[i];
-      if (!f) return warn('序号无效。');
-      const json = await fetchStatus(f.objectid);
-      log('objectid =', f.objectid);
-      console.log(json);
-      return json;
-    },
-
-    /** 只解析地址不下载，用来检查链接对不对 */
-    async url(i = 0) {
-      if (!cache.length) CX.list();
-      const f = cache[i];
-      if (!f) return warn('序号无效。');
-      try {
-        const info = await resolve(f);
-        log(`${info.name}\n  → ${info.url}\n  （字段 ${info.key}）`);
-        return info.url;
-      } catch (e) {
-        warn('解析失败：' + e.message);
-      }
-    },
-
-    /** 幻灯片图片地址列表 */
-    urls() {
-      const u = collectSlideImages();
-      console.table(u.map((x, i) => ({ '#': i, url: x })));
-      return u;
-    },
-
-    /** 图片合成 PDF（PPT 被锁死时用） */
-    pdf: slidesToPdf,
-
-    /** 整门课自动下载 */
-    auto: startAuto,
-
-    autoStop() {
-      setQueue(null);
-      log('已取消整门课自动下载。');
-    },
-
-    /** 手动指定 objectid，例如 CX.fromIds([{objectid:'abc...', name:'第1章.pptx'}]) */
-    async fromIds(list) {
-      const files = (list || []).map((x, i) => ({
-        objectid: String(x.objectid).toLowerCase(),
-        name: x.name || '课件_' + (i + 1),
-        index: i,
-        from: 'manual',
-      }));
-      cache = files;
-      log(`已载入 ${files.length} 个手动任务。`);
-      for (const f of files) {
-        try {
-          await downloadOne(f);
-        } catch (e) {
-          warn(`❌ ${f.name}：${e.message}`);
-        }
-        await sleep(CFG.delay);
-      }
-    },
-
-    help() {
-      console.log(
-        `%c学习通课件下载器 命令表${' '.repeat(20)}
-  CX.list()        扫描并列出本页课件
-  CX.get(0)        下载第 0 个
-  CX.all()         下载本页全部
-  CX.url(0)        只解析直链，检查是否可用
-  CX.raw(0)        打印接口原始 JSON（排查用）
-  CX.urls()        列出幻灯片图片地址
-  CX.pdf()         图片合成 PDF（PPT 被锁住时兜底）
-  CX.auto()        整门课逐章自动下载
-  CX.autoStop()    停止自动下载
-  CX.fromIds([{objectid:'...',name:'...'}])  手动指定
-
-  配置：CFG.delay 下载间隔；CFG.chapterPrefix 是否给文件名加章节前缀`,
-        'color:#0969da;font-weight:bold;font-family:monospace'
-      );
-      return '↑ 命令表';
-    },
+    }finally{
+      busy=false;picker.render();
+      if(location.href!==url)refresh();
+    }
+    log('完成：'+ok+'/'+selected.length+' 个文件。');
+  }
+  function reset(){if(busy||scanning||!current())return;saveDone({});for(const f of files){f.submitted=false;delete f.progress;}picker.reset();picker.render();}
+  window.CX={
+    cfg:CFG,files:()=>files.slice(),scan:refresh,
+    list(){console.table(files.map(f=>({'#':f.index,文件名:f.name,状态:status(f)})));return files.slice();},
+    select:(...indexes)=>picker.select(...indexes),selectAll:()=>picker.all(),all:()=>picker.all(),
+    clear:()=>picker.clear(),invert:()=>picker.invert(),download:()=>download(),
+    get(i){const f=files[Number(i)];return f?download([f]):warn('序号无效，请先扫描。');},
+    reset,panel:()=>picker.open(),
+    help(){log('CX.scan() / CX.list() / CX.select(0,2) / CX.selectAll() / CX.clear() / CX.invert() / CX.download() / CX.get(0) / CX.reset() / CX.panel()');}
   };
-
-  window.CX = CX;
-
-  // ==========================================================================
-  // 9. 启动
-  // ==========================================================================
-  (async () => {
-    log('脚本已加载，正在扫描本页课件…');
-    if (await autoRun()) return;
-    const files = CX.list();
-    if (files.length) {
-      log(`共 ${files.length} 个，3 秒后自动开始下载。不想全下就趁现在刷新页面中断，再用 CX.get(i) 挑着下。`);
-      await sleep(3000);
-      CX.all();
-    } else {
-      log('如果这页确实有 PPT，试试：CX.raw() 看接口返回，或 CX.pdf() 用图片兜底。输入 CX.help() 查看命令。');
-    }
-  })();
+  refresh();
+  let lastUrl=location.href;
+  setInterval(()=>{if(location.href!==lastUrl){lastUrl=location.href;picker.reset();picker.render();if(!busy&&!scanning)refresh();}},1500);
 })();

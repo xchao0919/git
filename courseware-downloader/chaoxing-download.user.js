@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         学习通课件自动下载
+// @name         学习通课件选择下载
 // @namespace    cxdl.local
-// @version      1.0.1
-// @description  自动识别学习通章节页的课件附件，下载老师上传的原始 pptx/pdf/docx；已下过的自动跳过，不重复下载
+// @version      1.1.0
+// @description  扫描课件并由用户勾选后下载；不会自动下载
 // @author       local
 // @license      MIT
 // @match        *://*.chaoxing.com/*
@@ -11,20 +11,7 @@
 // @noframes
 // ==/UserScript==
 
-/* ============================================================================
- * 学习通 / 超星 课件自动下载（油猴脚本版）
- * ----------------------------------------------------------------------------
- * 装好之后正常翻章节就行：脚本在每个页面自动扫描附件，下载没下过的原始文件。
- * 右下角会出现一个小胶囊，点开能看到本页所有课件和状态。
- *
- * 控制台命令（F12 → Console，输入 CX 开头）：
- *   CX.scan()      重新扫描本页
- *   CX.download()  下载本页未下载的课件
- *   CX.pdf()       PPT 被锁死时的兜底：幻灯片图片合成 PDF
- *   CX.list()      打印已下载记录
- *   CX.reset()     清空"已下载"记录（之后会重新下载）
- *   CX.cfg         查看/修改配置
- * ========================================================================== */
+/* 学习通课件选择下载 v1.1.0：默认只扫描，仅下载用户勾选且允许保存的附件。 */
 
 (() => {
   'use strict';
@@ -37,7 +24,6 @@
   // 0. 配置
   // ==========================================================================
   const CFG = {
-    autoDownload: true,   // 打开页面就自动下载本页未下过的课件
     chapterPrefix: true,  // 文件名前加章节名，方便整理
     delay: 900,           // 每个文件间隔（毫秒）
     waitSec: 25,          // 等待课件 iframe 加载的最长秒数
@@ -144,6 +130,22 @@
       /* 隐私模式下可能写不了，忽略 */
     }
   }
+  const falseFlag = v => v === false || v === 0 || /^(?:false|0|no)$/i.test(String(v));
+  const trueFlag = v => v === true || v === 1 || /^(?:true|1|yes)$/i.test(String(v));
+  function restricted(obj, depth=0) {
+    if (!obj || typeof obj !== 'object' || depth>7) return false;
+    for (const [name,value] of Object.entries(obj)) {
+      const key=name.replace(/[_-]/g,'').toLowerCase();
+      if (value!=null && (['allowdownload','candownload','downloadable','downloadallowed','permitdownload'].includes(key)&&falseFlag(value) ||
+          ['nodownload','forbiddownload','downloadforbidden','downloadrestricted','previewonly','onlypreview'].includes(key)&&trueFlag(value))) return true;
+      if (value && typeof value==='object' && restricted(value,depth+1)) return true;
+    }
+    return false;
+  }
+  function domRestricted(el) {
+    return ['data-allow-download','data-candownload','data-can-download','data-downloadable'].some(k=>el.hasAttribute(k)&&falseFlag(el.getAttribute(k))) ||
+      ['data-no-download','data-preview-only','data-download-restricted'].some(k=>el.hasAttribute(k)&&trueFlag(el.getAttribute(k)));
+  }
   function isDone(oid) {
     return !!loadDone()[oid];
   }
@@ -201,6 +203,7 @@
           objectid: String(oid).toLowerCase(),
           name: p.name || p.filename || p.title || '',
           from: 'attachments',
+          restricted: restricted(item) || restricted(p),
         });
       }
     }
@@ -220,17 +223,18 @@
       for (const a of doc.querySelectorAll('a[href*="objectid"], a[data-objectid], [data-objectid]')) {
         const oid =
           (a.getAttribute('data-objectid') || '').toLowerCase() ||
-          (a.href.match(/objectid=([a-f0-9]{32})/i) || [])[1]?.toLowerCase();
+          (String(a.href || '').match(/objectid=([a-f0-9]{32})/i) || [])[1]?.toLowerCase();
         if (!oid) continue;
         out.push({
           objectid: oid,
           name: (a.innerText || a.textContent || a.title || '').trim().slice(0, 100),
           from: 'dom',
+          restricted: domRestricted(a),
         });
       }
       for (const f of doc.querySelectorAll('iframe[src*="objectid"]')) {
         const oid = (f.src.match(/objectid=([a-f0-9]{32})/i) || [])[1];
-        if (oid) out.push({ objectid: oid.toLowerCase(), name: '', from: 'iframe' });
+        if (oid) out.push({ objectid: oid.toLowerCase(), name: '', from: 'iframe', restricted: domRestricted(f) });
       }
     }
     try {
@@ -249,7 +253,9 @@
     for (const f of list) {
       const prev = map.get(f.objectid);
       if (!prev || (!prev.name && f.name)) {
-        map.set(f.objectid, { ...prev, ...f, name: f.name || (prev && prev.name) || '' });
+        map.set(f.objectid, { ...prev, ...f, restricted: !!(f.restricted || prev?.restricted), name: f.name || (prev && prev.name) || '' });
+      } else if (f.restricted) {
+        prev.restricted = true;
       }
     }
     return [...map.values()];
@@ -293,6 +299,7 @@
         if (!text.trim()) continue;
         const json = JSON.parse(text);
         if (!json || !Object.keys(json).length) continue;
+        if (restricted(json)) return json;
         const usable = collectUrls(json).some((c) => !/\/ananas\/status\//i.test(c.url));
         if (usable) return json;
         if (!fallback) fallback = json;
@@ -304,7 +311,9 @@
   }
 
   async function resolve(file) {
+    if (file.restricted || file.from==='regex') throw new Error('权限限制或来源未确认');
     const json = await fetchStatus(file.objectid);
+    if (restricted(json)) { file.restricted=true; throw new Error('平台限制下载（仅预览）'); }
     if (!json) throw new Error('接口无返回（可能需要重新登录）');
     const cands = collectUrls(json).filter((c) => !/\/ananas\/status\//i.test(c.url));
     const best = pickBest(cands, file.name);
@@ -341,6 +350,7 @@
       throw e;
     }
 
+    if (!current()) return false;
     const prefix = CFG.chapterPrefix && chapterTitle() ? chapterTitle() + '_' : '';
     const filename = safeName(prefix + info.name);
 
@@ -360,439 +370,164 @@
     } catch (e) {
       set('失败');
       warn(`⚠️ ${filename}：${e.message}`);
-      if (info && info.url) window.open(info.url, '_blank');
+      // No fallback download from a preview or inaccessible link.
       return false;
     }
   }
 
-  // ==========================================================================
-  // 6. 兜底：幻灯片图片 -> PDF
-  // ==========================================================================
-  function collectSlideImages() {
-    const order = [];
-    const best = new Map();
-    const keyOf = (src) =>
-      src
-        .split('?')[0]
-        .replace(/_\d+x\d+(?=\.)/i, '')
-        .replace(/_(s|m|l|sm|thumb)(?=\.)/i, '')
-        .toLowerCase();
-
-    for (const w of collectWindows(window)) {
-      let imgs;
-      try {
-        imgs = w.document.images;
-      } catch (e) {
-        continue;
-      }
-      if (!imgs) continue;
-      for (const im of imgs) {
-        const src = im.currentSrc || im.src || '';
-        if (!src) continue;
-        if (!/star3\/origin|ananas/i.test(src)) continue;
-        if (!/\.(png|jpe?g|webp|gif)(\?|$)/i.test(src)) continue;
-        const key = keyOf(src);
-        const prev = best.get(key);
-        if (!prev) {
-          order.push(key);
-          best.set(key, { url: src, w: im.naturalWidth || 0 });
-        } else if ((im.naturalWidth || 0) > prev.w) {
-          best.set(key, { url: src, w: im.naturalWidth || 0 });
-        }
-      }
-    }
-    return order.map((k) => best.get(k).url);
-  }
-
-  async function imageToJpeg(url, maxWidth = 2400) {
-    const r = await fetch(url, { credentials: 'omit' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const blob = await r.blob();
-    const objUrl = URL.createObjectURL(blob);
-    const img = new Image();
-    try {
-      await new Promise((res, rej) => {
-        img.onload = res;
-        img.onerror = () => rej(new Error('图片解码失败'));
-        img.src = objUrl;
-      });
-      const scale = Math.min(1, maxWidth / img.naturalWidth);
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.naturalWidth * scale);
-      c.height = Math.round(img.naturalHeight * scale);
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(0, 0, c.width, c.height);
-      ctx.drawImage(img, 0, 0, c.width, c.height);
-      const b64 = c.toDataURL('image/jpeg', 0.88).split(',')[1];
-      const bin = atob(b64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return { bytes, w: c.width, h: c.height };
-    } finally {
-      URL.revokeObjectURL(objUrl);
-    }
-  }
-
-  function buildPdf(images) {
-    const enc = new TextEncoder();
-    const parts = [];
-    let pos = 0;
-    const put = (x) => {
-      const b = typeof x === 'string' ? enc.encode(x) : x;
-      parts.push(b);
-      pos += b.length;
-      return pos;
+  // Shared explicit selection UI: no saved selections and no implicit downloads.
+  function makeSelection(key, eligible) {
+    const chosen = new Set();
+    return {
+      reset() { chosen.clear(); },
+      has(f) { return chosen.has(key(f)); },
+      toggle(f, value) {
+        if (!f || !eligible(f)) return;
+        if (value) chosen.add(key(f)); else chosen.delete(key(f));
+      },
+      select(rows, indexes) {
+        chosen.clear();
+        for (const i of indexes) if (Number.isInteger(i) && i >= 0 && i < rows.length) this.toggle(rows[i], true);
+      },
+      all(rows, filter = () => true) {
+        chosen.clear();
+        for (const f of rows) if (filter(f)) this.toggle(f, true);
+      },
+      invert(rows) { for (const f of rows) if (eligible(f)) this.toggle(f, !this.has(f)); },
+      todo(rows) { return rows.filter(f => eligible(f) && this.has(f)); },
     };
-    const offsets = {};
-
-    put('%PDF-1.4\n');
-    offsets[1] = pos;
-    put('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-
-    const n = images.length;
-    const kids = images.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
-    offsets[2] = pos;
-    put(`2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${n} >>\nendobj\n`);
-
-    images.forEach((im, i) => {
-      const pageNo = 3 + i * 3;
-      const contentNo = pageNo + 1;
-      const imageNo = pageNo + 2;
-      const PW = 960;
-      const PH = Math.round((960 * im.h) / im.w);
-
-      offsets[pageNo] = pos;
-      put(
-        `${pageNo} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] ` +
-          `/Resources << /XObject << /Im0 ${imageNo} 0 R >> >> /Contents ${contentNo} 0 R >>\nendobj\n`
-      );
-
-      const content = `q\n${PW} 0 0 ${PH} 0 0 cm\n/Im0 Do\nQ\n`;
-      offsets[contentNo] = pos;
-      put(`${contentNo} 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
-
-      offsets[imageNo] = pos;
-      put(
-        `${imageNo} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} ` +
-          `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`
-      );
-      put(im.bytes);
-      put('\nendstream\nendobj\n');
-    });
-
-    const xrefPos = pos;
-    const total = 2 + n * 3 + 1;
-    let xref = `xref\n0 ${total}\n0000000000 65535 f \n`;
-    for (let i = 1; i <= 2 + n * 3; i++) {
-      xref += String(offsets[i] || 0).padStart(10, '0') + ' 00000 n \n';
-    }
-    put(xref);
-    put(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
-
-    return new Blob(parts, { type: 'application/pdf' });
   }
-
-  async function slidesToPdf() {
-    const urls = collectSlideImages();
-    if (!urls.length) {
-      warn('没找到幻灯片图片。先把 PPT 翻到最后一页让所有页都加载，再试一次。');
-      return;
+  function makePicker(o) {
+    const selection = makeSelection(o.key, o.eligible);
+    let host, root, panel, list, tip, bulk, count, selectAllButton, clearButton, invertButton, docsButton, scanButton, resetButton;
+    const canChange = () => !o.busy() && o.current();
+    function change(fn) { if (canChange()) { fn(); render(); } }
+    function node(tag, text, cls) {
+      const el = document.createElement(tag);
+      if (text !== undefined) el.textContent = text;
+      if (cls) el.className = cls;
+      return el;
     }
-    log(`找到 ${urls.length} 张图片，开始合成 PDF…`);
-    const pages = [];
-    for (let i = 0; i < urls.length; i++) {
-      try {
-        pages.push(await imageToJpeg(urls[i]));
-        log(`  处理中 ${i + 1}/${urls.length}`);
-      } catch (e) {
-        warn(`  第 ${i + 1} 张跳过：${e.message}`);
-      }
-    }
-    if (!pages.length) return warn('图片全部取不到（多为跨域限制）。');
-    const name = safeName((chapterTitle() || '课件') + '.pdf');
-    saveBlob(buildPdf(pages), name);
-    log(`✅ 已生成 ${name}（${pages.length} 页）`);
-  }
-
-  // ==========================================================================
-  // 7. 界面（用 Shadow DOM，避免和学习通自身样式打架）
-  // ==========================================================================
-  const UI = { host: null, root: null, rows: new Map(), files: [] };
-
-  const UICSS = `
-    :host { all: initial; }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
-    .pill {
-      position: fixed; right: 18px; bottom: 18px; z-index: 2147483646;
-      display: flex; align-items: center; gap: 6px;
-      padding: 8px 14px; border: none; border-radius: 999px; cursor: pointer;
-      background: #0969da; color: #fff; font-size: 13px; font-weight: 600;
-      box-shadow: 0 4px 14px rgba(9,105,218,.35);
-    }
-    .pill:hover { background: #0860ca; }
-    .pill .n { background: rgba(255,255,255,.25); border-radius: 999px; padding: 1px 7px; font-size: 12px; }
-    .panel {
-      position: fixed; right: 18px; bottom: 18px; z-index: 2147483647;
-      width: 330px; max-height: 62vh; display: flex; flex-direction: column;
-      background: #fff; border: 1px solid #d0d7de; border-radius: 10px;
-      box-shadow: 0 8px 28px rgba(0,0,0,.16); color: #24292f; font-size: 13px;
-      overflow: hidden;
-    }
-    .hd { display: flex; justify-content: space-between; align-items: center;
-          padding: 10px 12px; background: #f6f8fa; border-bottom: 1px solid #d0d7de; font-weight: 600; }
-    .hd .x { cursor: pointer; color: #656d76; padding: 0 4px; font-weight: 400; font-size: 16px; line-height: 1; }
-    .hd .x:hover { color: #24292f; }
-    .tip { padding: 8px 12px; color: #656d76; font-size: 12px; background: #fbfcfd; border-bottom: 1px solid #eaeef2; }
-    .list { overflow: auto; flex: 1; padding: 2px 0; }
-    .row { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-bottom: 1px solid #f2f4f6; }
-    .row:last-child { border-bottom: none; }
-    .row .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .row .st { flex: none; font-size: 11px; color: #656d76; min-width: 46px; text-align: right; }
-    .row .st.ok { color: #1a7f37; }
-    .row .st.err { color: #cf222e; }
-    .row .st.skip { color: #8c959f; }
-    .ft { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #d0d7de; background: #f6f8fa; }
-    .ft button {
-      flex: 1; padding: 6px 10px; border: 1px solid #d0d7de; border-radius: 6px;
-      background: #fff; cursor: pointer; font-size: 12.5px; color: #24292f;
-    }
-    .ft button:hover:not(:disabled) { background: #eaeef2; }
-    .ft button:disabled { opacity: .5; cursor: not-allowed; }
-    .ft button.primary { background: #0969da; border-color: #0969da; color: #fff; }
-    .ft button.primary:hover:not(:disabled) { background: #0860ca; }
-    .hidden { display: none !important; }
-  `;
-
-  function mountUI(files, skipped) {
-    if (!UI.host) {
-      const host = document.createElement('div');
-      host.id = 'cxdl-host';
-      const root = host.attachShadow({ mode: 'open' });
-      root.innerHTML =
-        `<style>${UICSS}</style>` +
-        `<button class="pill">课件下载 <span class="n">0</span></button>` +
-        `<div class="panel hidden">` +
-        `  <div class="hd"><span>本页课件</span><span class="x">×</span></div>` +
-        `  <div class="tip"></div>` +
-        `  <div class="list"></div>` +
-        `  <div class="ft">` +
-        `    <button class="dl primary">下载新增</button>` +
-        `    <button class="re">重新扫描</button>` +
-        `  </div>` +
-        `</div>`;
+    function btn(label, click) { const b = node('button', label); b.type = 'button'; b.onclick = click; return b; }
+    function mount() {
+      if (host && document.documentElement.contains(host)) return;
+      host = node('div'); host.id = o.id;
+      root = host.attachShadow({mode:'open'});
+      const style = node('style', `
+        :host{all:initial;position:fixed;right:16px;bottom:16px;z-index:2147483647;font:13px/1.5 sans-serif;color:#24292f}
+        *{box-sizing:border-box} button{font:inherit;padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#24292f;cursor:pointer}
+        button:disabled,input:disabled{opacity:.45;cursor:not-allowed}.pill,.primary{background:#0969da;color:#fff;border-color:#0969da}
+        .panel{width:390px;max-width:calc(100vw - 32px);max-height:75vh;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 8px 28px #0003;display:flex;flex-direction:column}
+        .panel[hidden]{display:none}.heading,.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px;border-bottom:1px solid #e5e7eb}.heading b{flex:1}
+        .tip{padding:8px 10px;color:#475569}.list{overflow:auto;min-height:48px;max-height:44vh}
+        .row{display:flex;align-items:flex-start;gap:7px;padding:9px 10px;border-bottom:1px solid #eee}
+        .details{flex:1;min-width:0;word-break:break-word}.sub{display:block;color:#64748b;font-size:11px}
+        .footer{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid #e5e7eb}.footer .primary{flex:1}
+      `);
+      const pill = btn('课件选择（0）', () => { panel.hidden = !panel.hidden; }); pill.className='pill'; count=pill;
+      panel=node('section',undefined,'panel'); panel.hidden=true;
+      const heading=node('div',undefined,'heading'); heading.append(node('b',o.title),btn('关闭',()=>{panel.hidden=true;}));
+      tip=node('div','','tip');
+      const toolbar=node('div',undefined,'toolbar');
+      selectAllButton=btn('全选',()=>change(()=>selection.all(o.files())));
+      clearButton=btn('取消全选',()=>change(()=>selection.reset()));
+      invertButton=btn('反选',()=>change(()=>selection.invert(o.files())));
+      scanButton=btn('重新扫描',()=>o.scan());
+      resetButton=btn('清空下载记录',()=>o.reset());
+      toolbar.append(selectAllButton,clearButton,invertButton);
+      if(o.docs){docsButton=btn('选文档',()=>change(()=>selection.all(o.files(),o.docs)));toolbar.append(docsButton);}
+      toolbar.append(scanButton);
+      list=node('div',undefined,'list');
+      const footer=node('div',undefined,'footer');bulk=btn('下载所选（0）',()=>o.download(selection.todo(o.files())));bulk.className='primary';
+      footer.append(resetButton,bulk);
+      panel.append(heading,tip,toolbar,list,footer);root.append(style,pill,panel);
       document.documentElement.appendChild(host);
-
-      UI.host = host;
-      UI.root = root;
-      root.querySelector('.pill').onclick = () => root.querySelector('.panel').classList.toggle('hidden');
-      root.querySelector('.x').onclick = () => root.querySelector('.panel').classList.add('hidden');
-      root.querySelector('.re').onclick = () => run(true);
-      root.querySelector('.dl').onclick = () => downloadAll(root.querySelector('.dl'));
     }
-
-    const { root } = UI;
-    root.querySelector('.pill .n').textContent = String(files.length);
-    const tip = root.querySelector('.tip');
-    tip.textContent = skipped
-      ? `共 ${files.length} 个，其中 ${skipped} 个之前已下载过`
-      : `共 ${files.length} 个课件`;
-
-    const list = root.querySelector('.list');
-    list.innerHTML = '';
-    UI.rows.clear();
-    for (const f of files) {
-      const row = document.createElement('div');
-      row.className = 'row';
-      const nm = document.createElement('span');
-      nm.className = 'nm';
-      nm.textContent = f.name;
-      nm.title = f.name;
-      const st = document.createElement('span');
-      st.className = 'st';
-      if (isDone(f.objectid)) {
-        st.textContent = '已下过';
-        st.classList.add('skip');
-        f._skip = true;
-      } else {
-        st.textContent = '待下载';
+    function render() {
+      mount();
+      const rows=o.files(), active=canChange(), n=active?selection.todo(rows).length:0;
+      count.textContent='课件选择（'+rows.length+'）';
+      tip.textContent='共 '+rows.length+' 个附件，已选 '+n+' 个。仅勾选并点击后才下载；仅预览/未确认权限不可选。';
+      bulk.textContent=o.busy()?'处理中…':'下载所选（'+n+'）';bulk.disabled=!active||!n;
+      scanButton.disabled=o.busy();resetButton.disabled=!active;
+      for(const el of [selectAllButton,clearButton,invertButton,docsButton].filter(Boolean))el.disabled=!active;
+      const oldTop=list.scrollTop;
+      list.replaceChildren();
+      if(!rows.length)list.append(node('div','尚无附件，请扫描当前页面。','tip'));
+      for(const f of rows){
+        const row=node('div',undefined,'row');
+        const checkbox=node('input');checkbox.type='checkbox';checkbox.checked=o.eligible(f)&&selection.has(f);
+        checkbox.disabled=!active||!o.eligible(f);checkbox.setAttribute('aria-label','选择 '+f.name);
+        checkbox.onchange=()=>change(()=>selection.toggle(f,checkbox.checked));
+        const details=node('label',f.name,'details');details.title=f.name;details.onclick=()=>{if(!checkbox.disabled)checkbox.click();};
+        details.append(node('span',o.status(f),'sub'));
+        const single=btn('下载',()=>o.download([f]));single.disabled=checkbox.disabled;
+        row.append(checkbox,details,single);list.append(row);
       }
-      row.append(nm, st);
-      list.appendChild(row);
-      UI.rows.set(f.objectid, st);
+      list.scrollTop=oldTop;
     }
+    return {render,open(){render();panel.hidden=false;},reset(){selection.reset();},selected(){return selection.todo(o.files());},
+      select(...indexes){change(()=>selection.select(o.files(),indexes));},all(filter){change(()=>selection.all(o.files(),filter));},
+      clear(){change(()=>selection.reset());},invert(){change(()=>selection.invert(o.files()));}};
   }
-
-  function setStatus(oid, text, cls) {
-    const el = UI.rows.get(oid);
-    if (!el) return;
-    el.textContent = text;
-    el.className = 'st' + (cls ? ' ' + cls : '');
-  }
-
-  // ==========================================================================
-  // 8. 主流程
-  // ==========================================================================
-  async function downloadAll(btn) {
-    const todo = UI.files.filter((f) => !isDone(f.objectid));
-    if (!todo.length) {
-      log('本页课件都已经下载过了。想重新下请先执行 CX.reset()。');
-      return;
-    }
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = '下载中…';
-    }
-    let ok = 0;
-    for (const f of todo) {
-      try {
-        if (await downloadOne(f, (s) => setStatus(f.objectid, s, s === '✓' ? 'ok' : s === '失败' ? 'err' : ''))) ok++;
-      } catch (e) {
-        setStatus(f.objectid, '失败', 'err');
-      }
-      await sleep(CFG.delay);
-    }
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = `下载新增（${ok}/${todo.length}）`;
-    }
-    log(`完成：成功 ${ok}/${todo.length}`);
-  }
-
-  /** 等课件的 iframe 把 attachments 铺好，再扫描 */
+  let files=[],page=null,scanning=false,busy=false;
+  const eligible=f=>!!f&&!f.restricted&&f.from!=='regex'&&!f.submitted&&!isDone(f.objectid);
+  const current=()=>page===location.href;
+  const status=f=>f.restricted?'仅预览/权限限制':f.from==='regex'?'来源未确认':(f.submitted||isDone(f.objectid))?'已下载':f.progress||'待选择';
+  const picker=makePicker({id:'cxdl-host',title:'学习通课件选择',key:f=>f.objectid,eligible,status,files:()=>files,
+    busy:()=>scanning||busy,current,scan:()=>refresh(),reset:()=>reset(),download:todo=>download(todo)});
   async function waitForFiles() {
-    const deadline = Date.now() + CFG.waitSec * 1000;
-    const domAfter = Date.now() + 8000; // 前 8 秒只等 attachments，避免整页正则扫到无关 id
-    while (Date.now() < deadline) {
-      const attach = fromAttachments();
-      if (attach.length) return finalize(attach);
-      if (Date.now() > domAfter) {
-        const files = scan();
-        if (files.length) return files;
-      }
+    const start=Date.now(), deadline=start+CFG.waitSec*1000;
+    while(Date.now()<deadline){
+      if(fromAttachments().length) return scan();
+      if(Date.now()-start>8000){const rows=scan();if(rows.length)return rows;}
       await sleep(800);
     }
     return scan();
   }
-
-  let running = false;
-  async function run(manual) {
-    if (running) return;
-    running = true;
-    try {
-      const files = await waitForFiles();
-      if (!files.length) {
-        if (manual) {
-          log('本页没找到课件。若这页确实有 PPT，试试 CX.pdf() 用图片兜底，或 CX.raw() 看接口返回。');
-        }
-        return;
-      }
-      UI.files = files;
-      const skipped = files.filter((f) => isDone(f.objectid)).length;
-      mountUI(files, skipped);
-      log(`本页 ${files.length} 个课件${skipped ? `，${skipped} 个已下载过` : ''}。`);
-
-      if (CFG.autoDownload && !manual) {
-        const fresh = files.filter((f) => !isDone(f.objectid));
-        // 只有整页正则猜出来的结果最不可靠，这种不自动下，交给用户确认
-        const onlyGuess = files.every((f) => f.from === 'regex');
-        if (onlyGuess) {
-          log('只靠页面正则猜到了 objectid，已列在面板里但没有自动下载。确认无误后点"下载新增"或执行 CX.download()。');
-        } else if (fresh.length) {
-          await sleep(1200);
-          downloadAll(UI.root.querySelector('.dl'));
-        }
-      }
-    } finally {
-      running = false;
+  async function refresh() {
+    if(scanning||busy) return files;
+    const url=location.href; scanning=true;page=null;files=[];picker.reset();picker.render();
+    try{
+      const rows=await waitForFiles();
+      if(location.href!==url)return [];
+      files=rows;page=url;log('扫描完成：'+files.length+' 个课件；请自行勾选。');
+      return files;
+    }finally{
+      scanning=false;picker.render();
+      if(location.href!==url) refresh();
     }
   }
-
-  // ==========================================================================
-  // 9. 对外命令
-  // ==========================================================================
-  window.CX = {
-    cfg: CFG,
-    files: () => UI.files,
-
-    async scan(manual = true) {
-      const files = await waitForFiles();
-      if (!files.length) return warn('没找到课件。');
-      UI.files = files;
-      mountUI(files, files.filter((f) => isDone(f.objectid)).length);
-      console.table(files.map((f) => ({ '#': f.index, 文件名: f.name, objectid: f.objectid, 来源: f.from })));
-      return files;
-    },
-
-    download() {
-      return downloadAll(UI.root && UI.root.querySelector('.dl'));
-    },
-
-    /** 只解析某个课件的直链，不下载（排查用） */
-    async url(i = 0) {
-      const f = UI.files[i] || (await waitForFiles())[i];
-      if (!f) return warn('序号无效。');
-      try {
-        const info = await resolve(f);
-        log(`${info.name}\n  → ${info.url}\n  （字段 ${info.key}）`);
-        return info.url;
-      } catch (e) {
-        warn('解析失败：' + e.message);
+  async function download(todo=picker.selected()) {
+    if(busy||scanning||!current())return warn('请先扫描当前页面。');
+    const selected=todo.filter(f=>files.includes(f)&&eligible(f));
+    if(!selected.length)return log('未选择可下载课件。');
+    const url=page;busy=true;picker.render();
+    let ok=0;
+    try{
+      for(const f of selected){
+        if(location.href!==url) break;
+        try{if(await downloadOne(f,s=>{f.progress=s;picker.render();})){f.submitted=true;ok++;}}
+        catch(e){f.progress='失败';warn(f.name+'：'+e.message);}
+        await sleep(CFG.delay);
       }
-    },
-
-    /** 打印接口原始返回 */
-    async raw(i = 0) {
-      const f = UI.files[i] || (await waitForFiles())[i];
-      if (!f) return warn('序号无效。');
-      const json = await fetchStatus(f.objectid);
-      log('objectid =', f.objectid);
-      console.log(json);
-      return json;
-    },
-
-    urls: () => console.table(collectSlideImages().map((u, i) => ({ '#': i, url: u }))),
-
-    pdf: slidesToPdf,
-
-    /** 查看已下载记录 */
-    list() {
-      const d = loadDone();
-      const rows = Object.entries(d).map(([oid, v]) => ({
-        文件名: v.name,
-        objectid: oid,
-        时间: new Date(v.ts).toLocaleString(),
-      }));
-      if (!rows.length) return log('还没有下载记录。');
-      console.table(rows);
-      return rows;
-    },
-
-    /** 清空已下载记录，之后同一批课件会重新下载 */
-    reset() {
-      saveDone({});
-      log('已清空下载记录。刷新页面后会把本页课件重新下载一遍。');
-    },
-
-    /** 打开面板 */
-    panel() {
-      if (!UI.root) return warn('本页还没扫到课件。');
-      UI.root.querySelector('.panel').classList.remove('hidden');
-    },
-  };
-
-  // ==========================================================================
-  // 10. 启动
-  // ==========================================================================
-  run(false);
-
-  // 学习通切章节有时不刷新页面，这里监听地址变化后重扫
-  let lastUrl = location.href;
-  setInterval(() => {
-    if (location.href !== lastUrl) {
-      lastUrl = location.href;
-      UI.files = [];
-      run(false);
+    }finally{
+      busy=false;picker.render();
+      if(location.href!==url)refresh();
     }
-  }, 1500);
+    log('完成：'+ok+'/'+selected.length+' 个文件。');
+  }
+  function reset(){if(busy||scanning||!current())return;saveDone({});for(const f of files){f.submitted=false;delete f.progress;}picker.reset();picker.render();}
+  window.CX={
+    cfg:CFG,files:()=>files.slice(),scan:refresh,
+    list(){console.table(files.map(f=>({'#':f.index,文件名:f.name,状态:status(f)})));return files.slice();},
+    select:(...indexes)=>picker.select(...indexes),selectAll:()=>picker.all(),all:()=>picker.all(),
+    clear:()=>picker.clear(),invert:()=>picker.invert(),download:()=>download(),
+    get(i){const f=files[Number(i)];return f?download([f]):warn('序号无效，请先扫描。');},
+    reset,panel:()=>picker.open(),
+    help(){log('CX.scan() / CX.list() / CX.select(0,2) / CX.selectAll() / CX.clear() / CX.invert() / CX.download() / CX.get(0) / CX.reset() / CX.panel()');}
+  };
+  refresh();
+  let lastUrl=location.href;
+  setInterval(()=>{if(location.href!==lastUrl){lastUrl=location.href;picker.reset();picker.render();if(!busy&&!scanning)refresh();}},1500);
 })();
