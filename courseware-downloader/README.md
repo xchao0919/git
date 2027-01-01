@@ -9,6 +9,12 @@
 | 超星学习通（Chaoxing） | [chaoxing-download.user.js](./chaoxing-download.user.js) | [chaoxing-ppt-download.js](./chaoxing-ppt-download.js) |
 | 一网畅学（Tronclass，上理工 1906） | [tronclass-download.user.js](./tronclass-download.user.js) | [tronclass-ppt-download.js](./tronclass-ppt-download.js) |
 
+## 快速选择
+
+- 经常在课程页面使用：选油猴版，安装一次，后续进入对应平台打开「课件选择」。
+- 仅临时整理当前课程：选控制台版，无须添加长期脚本。
+- 不确定权限时：先查看附件清单，使用平台提供的官方保存方式；默认不执行任何下载。
+
 ## 使用方式
 
 ### 油猴版（推荐）

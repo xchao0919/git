@@ -2,7 +2,7 @@
 
 工业机械控制手柄落地页（起重机 / 挖掘机 / 农机 / 港口 / 高空作业 / 矿用 / 军工等重型设备场景），不是游戏手柄。
 
-> **凭据存放说明**：服务器 SSH 私钥路径、1Panel 面板账号密码等敏感信息**不在本仓库**。它们保存在 Claude Code 的 auto-memory（`~/.claude/projects/.../memory/axis-vm-server.md`）。本仓库为公开 GitHub 仓库，请勿将凭据提交进来。
+> **部署安全**：本项目公开，仅提供静态设计源码。本地部署所需的真实主机地址、账号、路径、密钥及站点管理配置应由维护者私下保存，不提交到仓库。
 
 ## 文件
 
@@ -48,29 +48,20 @@
 
 ## 本地预览
 
+进入本项目目录后运行：
+
 ```bash
-cd /d/git/axis-k1-landing
 python -m http.server 8088
 # 浏览器打开 http://localhost:8088/index.html （双版本切换）
 # 或 http://localhost:8088/prod.html （生产版）
 ```
 
-## 部署到生产
+## 部署说明
 
-服务器：Azure VM `20.24.220.197`，1Panel + OpenResty，站点根目录 `/opt/1panel/www/sites/20.24.220.197/index/index.html`。
-
-完整 SSH / 凭据细节见 memory，命令模板：
-
-```bash
-scp -i <KEY_PATH> prod.html xkb@20.24.220.197:/tmp/index.html
-ssh -i <KEY_PATH> xkb@20.24.220.197 \
-  "sudo cp /tmp/index.html /opt/1panel/www/sites/20.24.220.197/index/index.html && \
-   sudo chown www-data:www-data /opt/1panel/www/sites/20.24.220.197/index/index.html"
-```
-
-也可以走 1Panel Web 文件管理器上传。
-
-公网 URL：http://20.24.220.197/
+- `prod.html` 是定稿静态页面；发布前先用本地预览确认样式、链接和占位内容。
+- 将其部署到自己的静态 Web 服务器（如 Nginx/OpenResty）的站点根目录。实际地址、权限及部署路径只在私有配置中维护。
+- 服务器侧托管不依赖本项目提供后台服务；联系表单仍是静态演示，不会发送邮件或记录数据。
+- 正式发布前替换虚构商品、参数和联系信息，并完成域名、HTTPS 及访问安全检查。
 
 ## 候选下一步
 
