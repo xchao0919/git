@@ -7,3 +7,29 @@ ddns-go/
 konwledge/
 Clippings/
 skills/
+
+# Dependencies and local development artifacts
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.venv-*/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+
+# Private local credentials and settings
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+.ssh/
+credentials.json
+secrets.json
+project.private.config.json
