@@ -13,6 +13,7 @@
 | 📈 **QuantLab** | A 股行情、因子研究、历史回放与风险验证（研究快照） | [项目说明](QuantLab/README.md) |
 | 🌐 **AXIS K1** | 工业控制手柄的静态宣传网站设计稿 | [项目说明](cc内容/axis-k1-landing/README.md) |
 | 📱 **打卡小程序** | 微信云开发、打卡、分组及统计功能 | [项目说明](cc内容/打卡小程序/README.md) |
+| 📚 **课件下载脚本** | 超星学习通与 Tronclass 的本地离线复习辅助脚本 | [项目说明](courseware-downloader/README.md) |
 | 🧰 **文本处理工具** | 本地文本转换与整理脚本 | [目录](cc内容/文本处理工具/) |
 | 📖 **AI 开发文档** | Claude、Codex 和 Skills 学习指南 | [文档目录](cc内容/docs/) · [Skills 指南](cc内容/06-17-skills使用指南.md) |
 | ⚙️ **配置与附件** | 工具配置及 Excalidraw 设计资料 | [配置](config/) · [附件](附件/) |
@@ -28,6 +29,7 @@
 │   ├── research_v6/             # 连续年度回放
 │   ├── research_v7/             # 风险约束与稳健性对照
 │   └── docs/                    # 脱敏汇总、清单与历史报告
+├── courseware-downloader/       # 课件下载脚本（油猴 / 控制台）
 ├── cc内容/
 │   ├── axis-k1-landing/         # 静态网站原型
 │   ├── 打卡小程序/              # 小程序与云函数
@@ -42,6 +44,7 @@
 - **QuantLab**：先读[研究说明](QuantLab/README.md)，按对应 requirements 文件建立隔离环境，并自行提供符合授权要求的数据。公开部分不是开箱即用的实盘交易系统；可先查看[历史汇总](QuantLab/docs/historical_summary.html)和[V7 稳健性对照](QuantLab/research_v7/robustness/v7_comparison.json)。
 - **AXIS K1**：根据子目录 README 本地预览 HTML。产品图片、参数与文案如有占位内容，发布前须自行确认。
 - **打卡小程序**：通过微信开发者工具导入对应子目录，按说明配置自己的云开发环境与云函数。
+- **课件下载脚本**：参见[使用说明](courseware-downloader/README.md)。只用于有权离线保存的资料，遵守学校、老师和平台的访问及下载规则，不公开课程材料。
 - **文本与学习工具**：按各目录内文件使用，无须安装其他项目。
 
 ## 维护原则
