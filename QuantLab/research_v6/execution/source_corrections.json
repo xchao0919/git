@@ -1,0 +1,76 @@
+{
+  "corrections": [
+    {
+      "symbol": "SH601398",
+      "issuer": "ICBC A-share",
+      "scope": "One economically identical BaoStock duplicate, 2024 interim cash dividend",
+      "record_date": "2025-01-06",
+      "ex_date": "2025-01-07",
+      "payment_date": "2025-01-07",
+      "gross_cash_per_share": 0.1434,
+      "share_distribution": 0,
+      "raw_count": 2,
+      "corrected_count": 1,
+      "evidence": [
+        "https://v.icbc.com.cn/userfiles/resources/icbcltd/download/2024/Announce20241202_3.pdf#page=5",
+        "https://star.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=601398",
+        "https://www.bj.icbc.com.cn/ICBCLtd/%E6%8A%95%E8%B5%84%E8%80%85%E5%85%B3%E7%B3%BB/%E8%82%A1%E7%A5%A8%E5%8F%8A%E5%88%86%E7%BA%A2/%E5%8E%86%E6%AC%A1%E5%88%86%E7%BA%A2%E6%83%85%E5%86%B5/"
+      ],
+      "raw_reference_reconciliation": "2025-01-06 close 6.75; 2025-01-07 preclose 6.61. Single event expected 6.6066, double 6.4632. Official sources establish one approved distribution.",
+      "handling": "Keep approved row (higher source id) only when exact duplicate pair is present. No strategy or stock selection changes. Raw source and original unresolved quality_run preserved."
+    },
+    {
+      "symbol": "SH601988",
+      "issuer": "Bank of China A-share",
+      "scope": "One economically identical BaoStock draft/approved duplicate, 2024 interim cash dividend",
+      "record_date": "2025-01-22",
+      "ex_date": "2025-01-23",
+      "payment_date": "2025-01-23",
+      "gross_cash_per_share": 0.1208,
+      "share_distribution": 0,
+      "raw_count": 2,
+      "corrected_count": 1,
+      "evidence": [
+        "https://www.boc.cn/investor/ir4/201501/t20150114_4461543.html",
+        "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=601988"
+      ],
+      "raw_reference_reconciliation": "2025-01-22 close 5.31; 2025-01-23 preclose 5.19. Single event expected 5.1892, double 5.0684.",
+      "handling": "Retain approved row only with exact dates/amounts and single draft + single approved metadata. Raw and original partial/recheck preserved."
+    },
+    {
+      "symbol": "SH601288",
+      "issuer": "Agricultural Bank of China A-share",
+      "scope": "One economically identical BaoStock draft/approved duplicate, 2024 interim cash dividend; detected in source but not booked in quality_verified",
+      "record_date": "2025-01-07",
+      "ex_date": "2025-01-08",
+      "payment_date": "2025-01-08",
+      "gross_cash_per_share": 0.1164,
+      "share_distribution": 0,
+      "raw_count": 2,
+      "corrected_count": 1,
+      "evidence": [
+        "https://www.abchina.com/cn/aboutabc/investor_relations/report/am/202503/P020250328665385605035.pdf#page=420",
+        "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=601288"
+      ],
+      "handling": "Generic strict source duplicate rule; no actual dividend ledger entry because no holding on record date."
+    },
+    {
+      "symbol": "SH600900",
+      "issuer": "China Yangtze Power A-share",
+      "scope": "2016 annual differential dividend, exact public-holder distribution and exchange reference",
+      "record_date": "2017-07-13",
+      "ex_date": "2017-07-14",
+      "payment_date": "2017-07-14",
+      "raw_cash_per_share": 0.65,
+      "gross_cash_per_share": 0.725,
+      "exchange_reference_deduction": 0.71307,
+      "share_distribution": 0,
+      "evidence": [
+        "https://static.cninfo.com.cn/finalpage/2017-07-10/1203690729.PDF#page=1"
+      ],
+      "raw_reference_reconciliation": "Prior close 15.21; 2017-07-14 preclose 14.50; published weighted deduction 0.71307 matches 14.49693.",
+      "handling": "Exact event only. Retail A-share gross cash 0.725; conservative flat 20% simulated dividend haircut unchanged; reference deduction 0.71307. Raw cache and initial momentum_verified partial preserved."
+    }
+  ],
+  "generic_rule": "Two rows with identical record, ex, pay, list, cash, share ratio and nonempty plan-announcement date; one draft missing AGM and plan dates, one approved with both dates. Preserve approved row, log correction and verify ex-right reference. All other cases unmodified and subject to fail-closed reconciliation."
+}

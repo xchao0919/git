@@ -1,0 +1,17 @@
+{
+  "purpose": "V7 historical research admission gate fixed before any V7 outcomes inspection; not deployment or future performance guarantee.",
+  "scope": "One frozen candidate, not parameter sweep or repeated 2008–2026 tuning. The historical interval is already studied; only independent forward 2027 paper data can provide prospective evidence.",
+  "operational_requirements": [
+    "All 4618 actual sessions 2008–2026 plus 2007-12-31 initial NAV, no annual reset, no future data, no post-hoc selection; complete source/cash/share/T+1 and entitlement audit; reject if unresolved missing marks or non-verified corporate actions.",
+    "Same starting capital ¥10,000, same benchmark calendar, cost schedule and amount conventions, disclose approximation. Keep existing V6 and frozen 2027 accounts unchanged."
+  ],
+  "research_gates": [
+    "After costs full period positive CAGR and total return; under extra 10bp per fill fixed-order stress still positive terminal gain and nonnegative adjusted cash. Stress is diagnostic, a dynamic rerun required if cash infeasible.",
+    "Full period drawdown no worse than 25% and no greater than incumbent counterpart. Compare to same-risk V6 research candidate rather than select ex post.",
+    "At least two of three chronological blocks 2008–14, 2015–19, 2020–26 strictly positive; no chronological block loss exceeding 15%.",
+    "Strict majority of 3-year and 5-year rolling calendar-year windows positive and 2015-excluded observed-return diagnostic still positive. This is sensitivity, not a tradable counterfactual.",
+    "Report broad index (CSI 300 price index, non-investable and no dividends), cash exposure, cash benchmark, fee burden; outperforming absolute benchmark is not alone sufficient; note risk and exposure differences.",
+    "Failure of any gate => diagnostic only; no rule changes based on this same test period; save unchanged result and defer improvements to additional independently defined protocol and fresh forward simulated data."
+  ],
+  "deployment": "No real accounts or trading. Historical passage, if any, only earns independent forward simulation review, not automatic promotion."
+}

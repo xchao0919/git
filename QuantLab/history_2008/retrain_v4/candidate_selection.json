@@ -1,0 +1,48 @@
+{
+  "winner": {
+    "model": "net10_base",
+    "years": 7,
+    "mean_return_pct": 9.48245714285714,
+    "mean_drawdown_pct": -5.315379269775062,
+    "score": 6.293229580992103
+  },
+  "scores": [
+    {
+      "model": "old",
+      "years": 7,
+      "mean_return_pct": -0.6792428571428604,
+      "mean_drawdown_pct": -12.485677450552762,
+      "score": -8.170649327474518
+    },
+    {
+      "model": "net10_base",
+      "years": 7,
+      "mean_return_pct": 9.48245714285714,
+      "mean_drawdown_pct": -5.315379269775062,
+      "score": 6.293229580992103
+    },
+    {
+      "model": "net10_cycle",
+      "years": 7,
+      "mean_return_pct": -1.6639428571428543,
+      "mean_drawdown_pct": -6.248522349446801,
+      "score": -5.413056266810934
+    },
+    {
+      "model": "net20_base",
+      "years": 7,
+      "mean_return_pct": 0.9822714285714319,
+      "mean_drawdown_pct": -8.672811439417234,
+      "score": -4.221415435078909
+    },
+    {
+      "model": "net20_cycle",
+      "years": 7,
+      "mean_return_pct": 0.06424285714285682,
+      "mean_drawdown_pct": -6.416004937562184,
+      "score": -3.7853601053944534
+    }
+  ],
+  "basis": "2012\u20132025 completed independent 10000 accounts; fixed mean return + 0.6 * mean drawdown; 2026 excluded from candidate choice; not fresh holdout",
+  "status": "research candidate only; forward 2027 implementation must be tested"
+}

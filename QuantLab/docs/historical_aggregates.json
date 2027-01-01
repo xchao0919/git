@@ -1,0 +1,2674 @@
+{
+  "scope": "Anonymized synthetic historical PAPER research; no real account or order; 2008–2026 is a studied period, not unseen test. Monetary values RMB; returns/drawdowns percentage points. Results do not guarantee future performance.",
+  "v6_continuous": [
+    {
+      "experiment": "defensive_quality",
+      "complete": true,
+      "start": "2008-01-01",
+      "end": "2026-12-31",
+      "last_valid_day": "2026-12-31",
+      "starting_capital": 10000.0,
+      "equity": 19323.55,
+      "return_pct": 93.23549999999999,
+      "cagr_pct": 3.528166892565343,
+      "drawdown_pct": -16.28037278449097,
+      "fees": 2289.62,
+      "orders": 302,
+      "corporate_actions": 29,
+      "missing_holding_days": 0,
+      "cash_days": 2770,
+      "gate_days": 2376,
+      "risk_triggers": 1,
+      "prior_price_disagreements": 0,
+      "annual": [
+        {
+          "year": 2008,
+          "return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "fees": 0.0,
+          "orders": 0,
+          "complete": true
+        },
+        {
+          "year": 2009,
+          "return_pct": 12.334599999999995,
+          "drawdown_pct": -5.345437142836973,
+          "fees": 235.78,
+          "orders": 35,
+          "complete": true
+        },
+        {
+          "year": 2010,
+          "return_pct": -0.20937449370005412,
+          "drawdown_pct": -4.424905594536321,
+          "fees": 98.52,
+          "orders": 14,
+          "complete": true
+        },
+        {
+          "year": 2011,
+          "return_pct": 5.034638900832644,
+          "drawdown_pct": -2.5146981200349194,
+          "fees": 67.62,
+          "orders": 9,
+          "complete": true
+        },
+        {
+          "year": 2012,
+          "return_pct": -2.8517995094408777,
+          "drawdown_pct": -4.830682366370187,
+          "fees": 125.78,
+          "orders": 19,
+          "complete": true
+        },
+        {
+          "year": 2013,
+          "return_pct": -8.974659353379034,
+          "drawdown_pct": -13.280845272659747,
+          "fees": 244.57,
+          "orders": 35,
+          "complete": true
+        },
+        {
+          "year": 2014,
+          "return_pct": 14.694241339535186,
+          "drawdown_pct": -3.459024832371904,
+          "fees": 88.04,
+          "orders": 13,
+          "complete": true
+        },
+        {
+          "year": 2015,
+          "return_pct": 51.32997765017884,
+          "drawdown_pct": -9.21228195450372,
+          "fees": 181.21,
+          "orders": 22,
+          "complete": true
+        },
+        {
+          "year": 2016,
+          "return_pct": -0.7299249877709468,
+          "drawdown_pct": -3.7937517831057033,
+          "fees": 92.51,
+          "orders": 11,
+          "complete": true
+        },
+        {
+          "year": 2017,
+          "return_pct": 5.10813659676439,
+          "drawdown_pct": -4.695031613212864,
+          "fees": 133.47,
+          "orders": 17,
+          "complete": true
+        },
+        {
+          "year": 2018,
+          "return_pct": 3.34462935267974,
+          "drawdown_pct": -9.012989559793072,
+          "fees": 85.33,
+          "orders": 9,
+          "complete": true
+        },
+        {
+          "year": 2019,
+          "return_pct": 1.358299203515001,
+          "drawdown_pct": -4.66738470054977,
+          "fees": 125.32,
+          "orders": 15,
+          "complete": true
+        },
+        {
+          "year": 2020,
+          "return_pct": -8.891247071117414,
+          "drawdown_pct": -15.605781955014598,
+          "fees": 116.8,
+          "orders": 14,
+          "complete": true
+        },
+        {
+          "year": 2021,
+          "return_pct": 5.346644142391943,
+          "drawdown_pct": -1.9575698092043514,
+          "fees": 31.85,
+          "orders": 3,
+          "complete": true
+        },
+        {
+          "year": 2022,
+          "return_pct": -2.145108413270702,
+          "drawdown_pct": -2.5608039926479975,
+          "fees": 99.16,
+          "orders": 12,
+          "complete": true
+        },
+        {
+          "year": 2023,
+          "return_pct": 5.891307640765486,
+          "drawdown_pct": -1.3283616144125654,
+          "fees": 101.67,
+          "orders": 12,
+          "complete": true
+        },
+        {
+          "year": 2024,
+          "return_pct": 2.2212120070577157,
+          "drawdown_pct": -5.204879397866591,
+          "fees": 154.47,
+          "orders": 21,
+          "complete": true
+        },
+        {
+          "year": 2025,
+          "return_pct": -1.485549630953209,
+          "drawdown_pct": -4.787141193762801,
+          "fees": 150.49,
+          "orders": 20,
+          "complete": true
+        },
+        {
+          "year": 2026,
+          "return_pct": -2.3165726493177385,
+          "drawdown_pct": -4.559108588353922,
+          "fees": 157.03,
+          "orders": 21,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "experiment": "defensive_lowrisk",
+      "complete": true,
+      "start": "2008-01-01",
+      "end": "2026-12-31",
+      "last_valid_day": "2026-12-31",
+      "starting_capital": 10000.0,
+      "equity": 14499.62,
+      "return_pct": 44.996199999999995,
+      "cagr_pct": 1.9748786588731582,
+      "drawdown_pct": -18.65321293074924,
+      "fees": 2050.72,
+      "orders": 292,
+      "corporate_actions": 24,
+      "missing_holding_days": 0,
+      "cash_days": 2775,
+      "gate_days": 2376,
+      "risk_triggers": 1,
+      "prior_price_disagreements": 0,
+      "annual": [
+        {
+          "year": 2008,
+          "return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "fees": 0.0,
+          "orders": 0,
+          "complete": true
+        },
+        {
+          "year": 2009,
+          "return_pct": 4.777600000000004,
+          "drawdown_pct": -7.143265904383577,
+          "fees": 261.24,
+          "orders": 39,
+          "complete": true
+        },
+        {
+          "year": 2010,
+          "return_pct": 1.1984431786946859,
+          "drawdown_pct": -3.7191986684169454,
+          "fees": 94.43,
+          "orders": 14,
+          "complete": true
+        },
+        {
+          "year": 2011,
+          "return_pct": 4.634015917640966,
+          "drawdown_pct": -2.0433165097273553,
+          "fees": 61.64,
+          "orders": 9,
+          "complete": true
+        },
+        {
+          "year": 2012,
+          "return_pct": -3.3330358937473714,
+          "drawdown_pct": -5.054580164024425,
+          "fees": 123.79,
+          "orders": 19,
+          "complete": true
+        },
+        {
+          "year": 2013,
+          "return_pct": -8.195227927533121,
+          "drawdown_pct": -12.284563782305414,
+          "fees": 243.9,
+          "orders": 35,
+          "complete": true
+        },
+        {
+          "year": 2014,
+          "return_pct": 17.580390758858712,
+          "drawdown_pct": -3.6846123032039158,
+          "fees": 72.84,
+          "orders": 11,
+          "complete": true
+        },
+        {
+          "year": 2015,
+          "return_pct": 17.559232024379522,
+          "drawdown_pct": -12.687245614204167,
+          "fees": 132.58,
+          "orders": 18,
+          "complete": true
+        },
+        {
+          "year": 2016,
+          "return_pct": -4.2633406197762564,
+          "drawdown_pct": -4.386928488767239,
+          "fees": 122.23,
+          "orders": 17,
+          "complete": true
+        },
+        {
+          "year": 2017,
+          "return_pct": 2.44567720069504,
+          "drawdown_pct": -6.687140931980995,
+          "fees": 135.16,
+          "orders": 19,
+          "complete": true
+        },
+        {
+          "year": 2018,
+          "return_pct": 2.3729826837816104,
+          "drawdown_pct": -8.323331479440233,
+          "fees": 84.25,
+          "orders": 11,
+          "complete": true
+        },
+        {
+          "year": 2019,
+          "return_pct": 1.2006647674009274,
+          "drawdown_pct": -4.59127432194072,
+          "fees": 107.54,
+          "orders": 15,
+          "complete": true
+        },
+        {
+          "year": 2020,
+          "return_pct": -6.18511822980693,
+          "drawdown_pct": -8.104802625037289,
+          "fees": 43.32,
+          "orders": 6,
+          "complete": true
+        },
+        {
+          "year": 2021,
+          "return_pct": 3.174123570372589,
+          "drawdown_pct": -1.5097878254958452,
+          "fees": 26.2,
+          "orders": 3,
+          "complete": true
+        },
+        {
+          "year": 2022,
+          "return_pct": -0.6525737628740313,
+          "drawdown_pct": -1.835421780131763,
+          "fees": 89.02,
+          "orders": 12,
+          "complete": true
+        },
+        {
+          "year": 2023,
+          "return_pct": 6.694936348097591,
+          "drawdown_pct": -1.4243958308806093,
+          "fees": 91.1,
+          "orders": 12,
+          "complete": true
+        },
+        {
+          "year": 2024,
+          "return_pct": 4.777349963808497,
+          "drawdown_pct": -3.037572561959112,
+          "fees": 101.97,
+          "orders": 15,
+          "complete": true
+        },
+        {
+          "year": 2025,
+          "return_pct": -2.0214929935208903,
+          "drawdown_pct": -5.049369475980914,
+          "fees": 127.07,
+          "orders": 18,
+          "complete": true
+        },
+        {
+          "year": 2026,
+          "return_pct": -0.45380523585513144,
+          "drawdown_pct": -4.360909279845437,
+          "fees": 132.44,
+          "orders": 19,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "experiment": "rolling_ml",
+      "complete": true,
+      "start": "2008-01-01",
+      "end": "2026-12-31",
+      "last_valid_day": "2026-12-31",
+      "starting_capital": 10000.0,
+      "equity": 11217.07,
+      "return_pct": 12.1707,
+      "cagr_pct": 0.6063661980588053,
+      "drawdown_pct": -32.63370965215611,
+      "fees": 4517.83,
+      "orders": 642,
+      "corporate_actions": 27,
+      "missing_holding_days": 0,
+      "cash_days": 2672,
+      "gate_days": 2385,
+      "risk_triggers": 3,
+      "prior_price_disagreements": 0,
+      "annual": [
+        {
+          "year": 2008,
+          "return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "fees": 0.0,
+          "orders": 0,
+          "complete": true
+        },
+        {
+          "year": 2009,
+          "return_pct": 10.958899999999993,
+          "drawdown_pct": -11.122373716611378,
+          "fees": 404.11,
+          "orders": 60,
+          "complete": true
+        },
+        {
+          "year": 2010,
+          "return_pct": 7.641027443494841,
+          "drawdown_pct": -7.822688199444827,
+          "fees": 101.16,
+          "orders": 15,
+          "complete": true
+        },
+        {
+          "year": 2011,
+          "return_pct": -0.3592680008673965,
+          "drawdown_pct": -3.834088870572827,
+          "fees": 135.19,
+          "orders": 19,
+          "complete": true
+        },
+        {
+          "year": 2012,
+          "return_pct": -6.175120705968151,
+          "drawdown_pct": -7.3426013441464715,
+          "fees": 179.89,
+          "orders": 26,
+          "complete": true
+        },
+        {
+          "year": 2013,
+          "return_pct": 4.247742910800967,
+          "drawdown_pct": -8.210792431167334,
+          "fees": 314.15,
+          "orders": 44,
+          "complete": true
+        },
+        {
+          "year": 2014,
+          "return_pct": -3.3855001146884556,
+          "drawdown_pct": -9.901634983912944,
+          "fees": 211.08,
+          "orders": 31,
+          "complete": true
+        },
+        {
+          "year": 2015,
+          "return_pct": 19.726128497307972,
+          "drawdown_pct": -18.885140426762426,
+          "fees": 278.01,
+          "orders": 39,
+          "complete": true
+        },
+        {
+          "year": 2016,
+          "return_pct": 7.875180659181358,
+          "drawdown_pct": -4.099067270624779,
+          "fees": 222.64,
+          "orders": 30,
+          "complete": true
+        },
+        {
+          "year": 2017,
+          "return_pct": -1.43043620145763,
+          "drawdown_pct": -7.63527325631872,
+          "fees": 409.77,
+          "orders": 55,
+          "complete": true
+        },
+        {
+          "year": 2018,
+          "return_pct": -6.280081887691491,
+          "drawdown_pct": -9.601068237583144,
+          "fees": 144.13,
+          "orders": 19,
+          "complete": true
+        },
+        {
+          "year": 2019,
+          "return_pct": 1.2257378872025937,
+          "drawdown_pct": -12.520065376645363,
+          "fees": 416.52,
+          "orders": 57,
+          "complete": true
+        },
+        {
+          "year": 2020,
+          "return_pct": -4.359356260367198,
+          "drawdown_pct": -9.73454088700192,
+          "fees": 401.91,
+          "orders": 56,
+          "complete": true
+        },
+        {
+          "year": 2021,
+          "return_pct": 2.4187092006404676,
+          "drawdown_pct": -3.3249795272409455,
+          "fees": 223.8,
+          "orders": 31,
+          "complete": true
+        },
+        {
+          "year": 2022,
+          "return_pct": 0.3517580385731245,
+          "drawdown_pct": -1.9994421527033568,
+          "fees": 41.2,
+          "orders": 6,
+          "complete": true
+        },
+        {
+          "year": 2023,
+          "return_pct": 1.0847551567625846,
+          "drawdown_pct": -4.591643965058312,
+          "fees": 174.17,
+          "orders": 24,
+          "complete": true
+        },
+        {
+          "year": 2024,
+          "return_pct": -1.8000582384858466,
+          "drawdown_pct": -6.832386162327642,
+          "fees": 286.94,
+          "orders": 43,
+          "complete": true
+        },
+        {
+          "year": 2025,
+          "return_pct": -5.411939224147366,
+          "drawdown_pct": -8.675447479037501,
+          "fees": 372.76,
+          "orders": 56,
+          "complete": true
+        },
+        {
+          "year": 2026,
+          "return_pct": -10.52135325138821,
+          "drawdown_pct": -11.01583307670333,
+          "fees": 200.4,
+          "orders": 31,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "experiment": "defensive_momentum",
+      "complete": true,
+      "start": "2008-01-01",
+      "end": "2026-12-31",
+      "last_valid_day": "2026-12-31",
+      "starting_capital": 10000.0,
+      "equity": 6024.86,
+      "return_pct": -39.751400000000004,
+      "cagr_pct": -2.631776327996971,
+      "drawdown_pct": -52.5587753343995,
+      "fees": 3287.93,
+      "orders": 514,
+      "corporate_actions": 15,
+      "missing_holding_days": 0,
+      "cash_days": 2789,
+      "gate_days": 2485,
+      "risk_triggers": 8,
+      "prior_price_disagreements": 0,
+      "annual": [
+        {
+          "year": 2008,
+          "return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "fees": 0.0,
+          "orders": 0,
+          "complete": true
+        },
+        {
+          "year": 2009,
+          "return_pct": 14.612199999999987,
+          "drawdown_pct": -16.94033605703472,
+          "fees": 296.78,
+          "orders": 44,
+          "complete": true
+        },
+        {
+          "year": 2010,
+          "return_pct": 1.9023280244162555,
+          "drawdown_pct": -9.908784666716908,
+          "fees": 96.97,
+          "orders": 15,
+          "complete": true
+        },
+        {
+          "year": 2011,
+          "return_pct": 1.061968876426156,
+          "drawdown_pct": -7.884852749019999,
+          "fees": 124.97,
+          "orders": 17,
+          "complete": true
+        },
+        {
+          "year": 2012,
+          "return_pct": -8.729099030100118,
+          "drawdown_pct": -10.94813761634732,
+          "fees": 163.32,
+          "orders": 24,
+          "complete": true
+        },
+        {
+          "year": 2013,
+          "return_pct": -9.00913026689043,
+          "drawdown_pct": -17.219233182534854,
+          "fees": 252.55,
+          "orders": 38,
+          "complete": true
+        },
+        {
+          "year": 2014,
+          "return_pct": 2.5047921888596836,
+          "drawdown_pct": -6.3322518113460236,
+          "fees": 149.47,
+          "orders": 23,
+          "complete": true
+        },
+        {
+          "year": 2015,
+          "return_pct": -8.619776790068412,
+          "drawdown_pct": -19.874844668463165,
+          "fees": 255.47,
+          "orders": 39,
+          "complete": true
+        },
+        {
+          "year": 2016,
+          "return_pct": 3.9858067509418005,
+          "drawdown_pct": -6.890804210482681,
+          "fees": 143.03,
+          "orders": 22,
+          "complete": true
+        },
+        {
+          "year": 2017,
+          "return_pct": -3.9286537212760875,
+          "drawdown_pct": -12.408663801948915,
+          "fees": 263.1,
+          "orders": 41,
+          "complete": true
+        },
+        {
+          "year": 2018,
+          "return_pct": -1.4173580298058375,
+          "drawdown_pct": -9.098503285654402,
+          "fees": 72.01,
+          "orders": 11,
+          "complete": true
+        },
+        {
+          "year": 2019,
+          "return_pct": -1.5744208858204933,
+          "drawdown_pct": -18.169225077849973,
+          "fees": 245.37,
+          "orders": 39,
+          "complete": true
+        },
+        {
+          "year": 2020,
+          "return_pct": -11.047130889675872,
+          "drawdown_pct": -15.921076945623847,
+          "fees": 317.23,
+          "orders": 49,
+          "complete": true
+        },
+        {
+          "year": 2021,
+          "return_pct": -0.5091517211500696,
+          "drawdown_pct": -4.854408805289745,
+          "fees": 150.51,
+          "orders": 24,
+          "complete": true
+        },
+        {
+          "year": 2022,
+          "return_pct": -2.13081995434683,
+          "drawdown_pct": -2.13081995434683,
+          "fees": 36.84,
+          "orders": 6,
+          "complete": true
+        },
+        {
+          "year": 2023,
+          "return_pct": 1.8776900585553813,
+          "drawdown_pct": -4.351717998151273,
+          "fees": 126.25,
+          "orders": 20,
+          "complete": true
+        },
+        {
+          "year": 2024,
+          "return_pct": -13.52319737601051,
+          "drawdown_pct": -17.53519399498288,
+          "fees": 190.07,
+          "orders": 32,
+          "complete": true
+        },
+        {
+          "year": 2025,
+          "return_pct": -2.390593113277828,
+          "drawdown_pct": -18.156557719161736,
+          "fees": 236.59,
+          "orders": 41,
+          "complete": true
+        },
+        {
+          "year": 2026,
+          "return_pct": -9.117156364360435,
+          "drawdown_pct": -15.348960067666207,
+          "fees": 167.4,
+          "orders": 29,
+          "complete": true
+        }
+      ]
+    }
+  ],
+  "v7_continuous": [
+    {
+      "experiment": "atr_size",
+      "complete": true,
+      "start": "2008-01-01",
+      "end": "2026-12-31",
+      "last_valid_day": "2026-12-31",
+      "starting_capital": 10000.0,
+      "equity": 16247.21,
+      "return_pct": 62.47209999999998,
+      "cagr_pct": 2.587534376869227,
+      "drawdown_pct": -14.678791498271826,
+      "fees": 1990.11,
+      "orders": 282,
+      "corporate_actions": 26,
+      "missing_holding_days": 0,
+      "cash_days": 2745,
+      "gate_days": 2356,
+      "risk_triggers": 0,
+      "prior_price_disagreements": 0,
+      "annual": [
+        {
+          "year": 2008,
+          "return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "fees": 0.0,
+          "orders": 0,
+          "complete": true
+        },
+        {
+          "year": 2009,
+          "return_pct": 9.80620000000001,
+          "drawdown_pct": -4.674981035292413,
+          "fees": 188.66,
+          "orders": 29,
+          "complete": true
+        },
+        {
+          "year": 2010,
+          "return_pct": -1.7498101200114524,
+          "drawdown_pct": -4.52679356903346,
+          "fees": 97.14,
+          "orders": 14,
+          "complete": true
+        },
+        {
+          "year": 2011,
+          "return_pct": 4.49136486326156,
+          "drawdown_pct": -2.623860504144915,
+          "fees": 65.45,
+          "orders": 9,
+          "complete": true
+        },
+        {
+          "year": 2012,
+          "return_pct": -2.878729143806058,
+          "drawdown_pct": -4.785935990589929,
+          "fees": 122.52,
+          "orders": 19,
+          "complete": true
+        },
+        {
+          "year": 2013,
+          "return_pct": -9.333964164986842,
+          "drawdown_pct": -13.595583761514774,
+          "fees": 238.93,
+          "orders": 35,
+          "complete": true
+        },
+        {
+          "year": 2014,
+          "return_pct": 15.244122346266288,
+          "drawdown_pct": -3.5719271907064587,
+          "fees": 60.78,
+          "orders": 9,
+          "complete": true
+        },
+        {
+          "year": 2015,
+          "return_pct": 23.463259847200145,
+          "drawdown_pct": -6.661360201511323,
+          "fees": 132.85,
+          "orders": 20,
+          "complete": true
+        },
+        {
+          "year": 2016,
+          "return_pct": -1.1843004258723644,
+          "drawdown_pct": -3.712703081029578,
+          "fees": 79.67,
+          "orders": 11,
+          "complete": true
+        },
+        {
+          "year": 2017,
+          "return_pct": 4.4049157822633855,
+          "drawdown_pct": -4.632174299400516,
+          "fees": 125.54,
+          "orders": 17,
+          "complete": true
+        },
+        {
+          "year": 2018,
+          "return_pct": 3.440835715844548,
+          "drawdown_pct": -8.889434253777617,
+          "fees": 72.62,
+          "orders": 9,
+          "complete": true
+        },
+        {
+          "year": 2019,
+          "return_pct": 1.1288516298189277,
+          "drawdown_pct": -4.5987054644117675,
+          "fees": 112.79,
+          "orders": 15,
+          "complete": true
+        },
+        {
+          "year": 2020,
+          "return_pct": -7.169918762657456,
+          "drawdown_pct": -11.786208228365869,
+          "fees": 59.45,
+          "orders": 8,
+          "complete": true
+        },
+        {
+          "year": 2021,
+          "return_pct": 3.04090153553902,
+          "drawdown_pct": -1.4342327690161194,
+          "fees": 26.71,
+          "orders": 3,
+          "complete": true
+        },
+        {
+          "year": 2022,
+          "return_pct": -2.2244291468597854,
+          "drawdown_pct": -2.5288016463943963,
+          "fees": 90.49,
+          "orders": 12,
+          "complete": true
+        },
+        {
+          "year": 2023,
+          "return_pct": 6.166228489819048,
+          "drawdown_pct": -1.2950952505263458,
+          "fees": 93.34,
+          "orders": 12,
+          "complete": true
+        },
+        {
+          "year": 2024,
+          "return_pct": 11.774088046990094,
+          "drawdown_pct": -3.4537861230950817,
+          "fees": 146.78,
+          "orders": 21,
+          "complete": true
+        },
+        {
+          "year": 2025,
+          "return_pct": -1.4764924526160406,
+          "drawdown_pct": -4.413275709337583,
+          "fees": 127.15,
+          "orders": 18,
+          "complete": true
+        },
+        {
+          "year": 2026,
+          "return_pct": -2.5206781646021525,
+          "drawdown_pct": -5.126791258068552,
+          "fees": 149.24,
+          "orders": 21,
+          "complete": true
+        }
+      ],
+      "accounting_audit_passed": true,
+      "atr_risk_audit_passed": true,
+      "fixed_order_cost_stress_bps": {
+        "5": {
+          "added_cost": 303.88,
+          "ending_nav": 15943.33,
+          "return_pct": 59.4333,
+          "max_drawdown_pct": -15.062769671743737,
+          "cash_feasible_ledger": true
+        },
+        "10": {
+          "added_cost": 607.74,
+          "ending_nav": 15639.47,
+          "return_pct": 56.3947,
+          "max_drawdown_pct": -15.565517305035659,
+          "cash_feasible_ledger": true
+        }
+      }
+    },
+    {
+      "experiment": "atr_bracket",
+      "complete": true,
+      "start": "2008-01-01",
+      "end": "2026-12-31",
+      "last_valid_day": "2026-12-31",
+      "starting_capital": 10000.0,
+      "equity": 14376.55,
+      "return_pct": 43.76549999999999,
+      "cagr_pct": 1.929135576281249,
+      "drawdown_pct": -9.32908760783009,
+      "fees": 3457.76,
+      "orders": 494,
+      "corporate_actions": 17,
+      "missing_holding_days": 0,
+      "cash_days": 2969,
+      "gate_days": 2356,
+      "risk_triggers": 0,
+      "prior_price_disagreements": 0,
+      "annual": [
+        {
+          "year": 2008,
+          "return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "fees": 0.0,
+          "orders": 0,
+          "complete": true
+        },
+        {
+          "year": 2009,
+          "return_pct": 17.952199999999998,
+          "drawdown_pct": -3.2321739833081287,
+          "fees": 270.58,
+          "orders": 41,
+          "complete": true
+        },
+        {
+          "year": 2010,
+          "return_pct": -2.4727813470202364,
+          "drawdown_pct": -4.562865296281027,
+          "fees": 164.67,
+          "orders": 24,
+          "complete": true
+        },
+        {
+          "year": 2011,
+          "return_pct": 2.645705021493372,
+          "drawdown_pct": -1.8182535503115882,
+          "fees": 115.65,
+          "orders": 17,
+          "complete": true
+        },
+        {
+          "year": 2012,
+          "return_pct": -2.4604713793307753,
+          "drawdown_pct": -4.390619839260157,
+          "fees": 148.53,
+          "orders": 22,
+          "complete": true
+        },
+        {
+          "year": 2013,
+          "return_pct": -4.899903363354651,
+          "drawdown_pct": -9.32908760783009,
+          "fees": 321.34,
+          "orders": 46,
+          "complete": true
+        },
+        {
+          "year": 2014,
+          "return_pct": 5.673589865087547,
+          "drawdown_pct": -1.8558618874016886,
+          "fees": 129.57,
+          "orders": 19,
+          "complete": true
+        },
+        {
+          "year": 2015,
+          "return_pct": 6.192167928352599,
+          "drawdown_pct": -5.1382291110919525,
+          "fees": 150.29,
+          "orders": 24,
+          "complete": true
+        },
+        {
+          "year": 2016,
+          "return_pct": 0.26645144441090896,
+          "drawdown_pct": -2.760518323316652,
+          "fees": 132.65,
+          "orders": 19,
+          "complete": true
+        },
+        {
+          "year": 2017,
+          "return_pct": 4.1701828638939675,
+          "drawdown_pct": -3.229035437940775,
+          "fees": 402.05,
+          "orders": 57,
+          "complete": true
+        },
+        {
+          "year": 2018,
+          "return_pct": 2.279743103401266,
+          "drawdown_pct": -0.9811004312015648,
+          "fees": 85.33,
+          "orders": 11,
+          "complete": true
+        },
+        {
+          "year": 2019,
+          "return_pct": 4.043861172291718,
+          "drawdown_pct": -2.622419617075844,
+          "fees": 316.4,
+          "orders": 43,
+          "complete": true
+        },
+        {
+          "year": 2020,
+          "return_pct": -0.6820627310324623,
+          "drawdown_pct": -4.033253061143638,
+          "fees": 195.3,
+          "orders": 26,
+          "complete": true
+        },
+        {
+          "year": 2021,
+          "return_pct": 2.773593193556745,
+          "drawdown_pct": -1.2435700578604103,
+          "fees": 68.67,
+          "orders": 9,
+          "complete": true
+        },
+        {
+          "year": 2022,
+          "return_pct": -2.1439763636950326,
+          "drawdown_pct": -2.4149400323384196,
+          "fees": 88.67,
+          "orders": 12,
+          "complete": true
+        },
+        {
+          "year": 2023,
+          "return_pct": 4.663600494808606,
+          "drawdown_pct": -1.2599581693887751,
+          "fees": 151.02,
+          "orders": 20,
+          "complete": true
+        },
+        {
+          "year": 2024,
+          "return_pct": 4.524277310135938,
+          "drawdown_pct": -2.633625156431063,
+          "fees": 204.84,
+          "orders": 30,
+          "complete": true
+        },
+        {
+          "year": 2025,
+          "return_pct": -0.5178782199083298,
+          "drawdown_pct": -2.6874111272807144,
+          "fees": 283.04,
+          "orders": 41,
+          "complete": true
+        },
+        {
+          "year": 2026,
+          "return_pct": -3.194147698693217,
+          "drawdown_pct": -5.730007922927893,
+          "fees": 229.16,
+          "orders": 33,
+          "complete": true
+        }
+      ],
+      "accounting_audit_passed": true,
+      "atr_risk_audit_passed": true,
+      "fixed_order_cost_stress_bps": {
+        "5": {
+          "added_cost": 516.2,
+          "ending_nav": 13860.35,
+          "return_pct": 38.60349999999999,
+          "max_drawdown_pct": -9.664842155883802,
+          "cash_feasible_ledger": true
+        },
+        "10": {
+          "added_cost": 1032.2,
+          "ending_nav": 13344.35,
+          "return_pct": 33.44349999999998,
+          "max_drawdown_pct": -10.009758183950613,
+          "cash_feasible_ledger": true
+        }
+      }
+    },
+    {
+      "experiment": "dual_index",
+      "complete": true,
+      "start": "2008-01-01",
+      "end": "2026-12-31",
+      "last_valid_day": "2026-12-31",
+      "starting_capital": 10000,
+      "equity": 16420.21,
+      "return_pct": 64.2021,
+      "cagr_pct": 2.6447435143883924,
+      "drawdown_pct": -15.629171973146505,
+      "fees": 2107.15,
+      "orders": 286,
+      "corporate_actions": 17,
+      "missing_holding_days": 0,
+      "cash_days": 3222,
+      "gate_days": 2747,
+      "risk_triggers": 2,
+      "prior_price_disagreements": 0,
+      "annual": [
+        {
+          "year": 2008,
+          "return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "fees": 0.0,
+          "orders": 0,
+          "complete": true
+        },
+        {
+          "year": 2009,
+          "return_pct": 12.2147,
+          "drawdown_pct": -5.45130574215743,
+          "fees": 235.77,
+          "orders": 35,
+          "complete": true
+        },
+        {
+          "year": 2010,
+          "return_pct": -0.20959820772143978,
+          "drawdown_pct": -4.429633550684531,
+          "fees": 98.52,
+          "orders": 14,
+          "complete": true
+        },
+        {
+          "year": 2011,
+          "return_pct": 4.808290803227355,
+          "drawdown_pct": -2.5172029638195648,
+          "fees": 67.57,
+          "orders": 9,
+          "complete": true
+        },
+        {
+          "year": 2012,
+          "return_pct": -4.614796044436176,
+          "drawdown_pct": -4.614796044436176,
+          "fees": 107.61,
+          "orders": 16,
+          "complete": true
+        },
+        {
+          "year": 2013,
+          "return_pct": -9.280315718858,
+          "drawdown_pct": -12.234608869992048,
+          "fees": 259.91,
+          "orders": 38,
+          "complete": true
+        },
+        {
+          "year": 2014,
+          "return_pct": 14.158623691149753,
+          "drawdown_pct": -3.560138207252106,
+          "fees": 87.07,
+          "orders": 13,
+          "complete": true
+        },
+        {
+          "year": 2015,
+          "return_pct": 52.112725864449835,
+          "drawdown_pct": -7.682692394472978,
+          "fees": 178.16,
+          "orders": 22,
+          "complete": true
+        },
+        {
+          "year": 2016,
+          "return_pct": 2.7170563229099276,
+          "drawdown_pct": -3.495423752936544,
+          "fees": 93.43,
+          "orders": 11,
+          "complete": true
+        },
+        {
+          "year": 2017,
+          "return_pct": -2.211230595976754,
+          "drawdown_pct": -4.482535456476045,
+          "fees": 115.56,
+          "orders": 14,
+          "complete": true
+        },
+        {
+          "year": 2018,
+          "return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "fees": 0.0,
+          "orders": 0,
+          "complete": true
+        },
+        {
+          "year": 2019,
+          "return_pct": -2.2745542569142185,
+          "drawdown_pct": -6.009605726515865,
+          "fees": 167.92,
+          "orders": 21,
+          "complete": true
+        },
+        {
+          "year": 2020,
+          "return_pct": -6.77158067669017,
+          "drawdown_pct": -15.483995167067988,
+          "fees": 234.56,
+          "orders": 29,
+          "complete": true
+        },
+        {
+          "year": 2021,
+          "return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "fees": 0.0,
+          "orders": 0,
+          "complete": true
+        },
+        {
+          "year": 2022,
+          "return_pct": -0.17993601861816533,
+          "drawdown_pct": -0.2906481962296148,
+          "fees": 46.04,
+          "orders": 6,
+          "complete": true
+        },
+        {
+          "year": 2023,
+          "return_pct": 1.2647400408317022,
+          "drawdown_pct": -1.0087366398827124,
+          "fees": 46.25,
+          "orders": 6,
+          "complete": true
+        },
+        {
+          "year": 2024,
+          "return_pct": 2.8491250954714387,
+          "drawdown_pct": -3.0824697120965916,
+          "fees": 77.0,
+          "orders": 11,
+          "complete": true
+        },
+        {
+          "year": 2025,
+          "return_pct": -1.1729836493910795,
+          "drawdown_pct": -4.22007025820993,
+          "fees": 100.11,
+          "orders": 14,
+          "complete": true
+        },
+        {
+          "year": 2026,
+          "return_pct": -0.9743230065306752,
+          "drawdown_pct": -4.448092661233217,
+          "fees": 191.67,
+          "orders": 27,
+          "complete": true
+        }
+      ],
+      "accounting_audit_passed": true,
+      "fixed_order_cost_stress_bps": {
+        "5": {
+          "added_cost": 348.52,
+          "ending_nav": 16071.69,
+          "return_pct": 60.71689999999998,
+          "max_drawdown_pct": -16.326440569076762,
+          "cash_feasible_ledger": true
+        },
+        "10": {
+          "added_cost": 696.96,
+          "ending_nav": 15723.25,
+          "return_pct": 57.232499999999995,
+          "max_drawdown_pct": -17.2417321189112,
+          "cash_feasible_ledger": true
+        }
+      }
+    },
+    {
+      "experiment": "equalweight",
+      "complete": true,
+      "start": "2008-01-01",
+      "end": "2026-12-31",
+      "last_valid_day": "2026-12-31",
+      "starting_capital": 10000,
+      "equity": 18134.68,
+      "return_pct": 81.3468,
+      "cagr_pct": 3.182720729284272,
+      "drawdown_pct": -21.225051232515955,
+      "fees": 3809.98,
+      "orders": 518,
+      "corporate_actions": 21,
+      "missing_holding_days": 0,
+      "cash_days": 2709,
+      "gate_days": 2373,
+      "risk_triggers": 2,
+      "prior_price_disagreements": 0,
+      "annual": [
+        {
+          "year": 2008,
+          "return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "fees": 0.0,
+          "orders": 0,
+          "complete": true
+        },
+        {
+          "year": 2009,
+          "return_pct": 28.9798,
+          "drawdown_pct": -13.736928712952867,
+          "fees": 332.02,
+          "orders": 48,
+          "complete": true
+        },
+        {
+          "year": 2010,
+          "return_pct": -1.5713313247500804,
+          "drawdown_pct": -9.937130571501907,
+          "fees": 118.67,
+          "orders": 17,
+          "complete": true
+        },
+        {
+          "year": 2011,
+          "return_pct": 10.451418673510137,
+          "drawdown_pct": -3.359999876555686,
+          "fees": 155.44,
+          "orders": 21,
+          "complete": true
+        },
+        {
+          "year": 2012,
+          "return_pct": -5.96791504869082,
+          "drawdown_pct": -6.6267547335226995,
+          "fees": 159.83,
+          "orders": 22,
+          "complete": true
+        },
+        {
+          "year": 2013,
+          "return_pct": -8.5809066446624,
+          "drawdown_pct": -12.045398635967796,
+          "fees": 241.82,
+          "orders": 34,
+          "complete": true
+        },
+        {
+          "year": 2014,
+          "return_pct": 9.029691635072478,
+          "drawdown_pct": -6.104765597041628,
+          "fees": 101.57,
+          "orders": 15,
+          "complete": true
+        },
+        {
+          "year": 2015,
+          "return_pct": 14.622521272864098,
+          "drawdown_pct": -15.768599570010322,
+          "fees": 221.26,
+          "orders": 29,
+          "complete": true
+        },
+        {
+          "year": 2016,
+          "return_pct": -1.373665948180014,
+          "drawdown_pct": -4.515061298486356,
+          "fees": 224.03,
+          "orders": 30,
+          "complete": true
+        },
+        {
+          "year": 2017,
+          "return_pct": -4.3070873667475755,
+          "drawdown_pct": -5.660606044372541,
+          "fees": 250.31,
+          "orders": 35,
+          "complete": true
+        },
+        {
+          "year": 2018,
+          "return_pct": 3.766134472045546,
+          "drawdown_pct": -2.4356903029369104,
+          "fees": 162.56,
+          "orders": 21,
+          "complete": true
+        },
+        {
+          "year": 2019,
+          "return_pct": 7.989401240589,
+          "drawdown_pct": -7.523001804454421,
+          "fees": 330.89,
+          "orders": 43,
+          "complete": true
+        },
+        {
+          "year": 2020,
+          "return_pct": -5.295920237619978,
+          "drawdown_pct": -10.240975954746945,
+          "fees": 325.59,
+          "orders": 42,
+          "complete": true
+        },
+        {
+          "year": 2021,
+          "return_pct": 1.930988407043932,
+          "drawdown_pct": -2.573284487582783,
+          "fees": 181.66,
+          "orders": 23,
+          "complete": true
+        },
+        {
+          "year": 2022,
+          "return_pct": -1.0710093992112646,
+          "drawdown_pct": -1.555518395949429,
+          "fees": 45.71,
+          "orders": 6,
+          "complete": true
+        },
+        {
+          "year": 2023,
+          "return_pct": 6.132084152741113,
+          "drawdown_pct": -2.6991221512788433,
+          "fees": 167.05,
+          "orders": 22,
+          "complete": true
+        },
+        {
+          "year": 2024,
+          "return_pct": 1.795916193467706,
+          "drawdown_pct": -8.146124462920534,
+          "fees": 263.01,
+          "orders": 37,
+          "complete": true
+        },
+        {
+          "year": 2025,
+          "return_pct": 0.9849621407078457,
+          "drawdown_pct": -7.273026882924805,
+          "fees": 357.16,
+          "orders": 50,
+          "complete": true
+        },
+        {
+          "year": 2026,
+          "return_pct": 9.251115122042908,
+          "drawdown_pct": -1.8063623127531403,
+          "fees": 171.4,
+          "orders": 23,
+          "complete": true
+        }
+      ],
+      "accounting_audit_passed": true,
+      "fixed_order_cost_stress_bps": {
+        "5": {
+          "added_cost": 636.67,
+          "ending_nav": 17498.01,
+          "return_pct": 74.9801,
+          "max_drawdown_pct": -21.928771395559732,
+          "cash_feasible_ledger": true
+        },
+        "10": {
+          "added_cost": 1273.06,
+          "ending_nav": 16861.62,
+          "return_pct": 68.61619999999999,
+          "max_drawdown_pct": -22.64686234991179,
+          "cash_feasible_ledger": true
+        }
+      }
+    }
+  ],
+  "v5_annual_risk": [
+    {
+      "year": 2012,
+      "capital": 5000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2012,
+      "capital": 5000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2012,
+      "capital": 5000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2012,
+      "capital": 10000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2012,
+      "capital": 10000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2012,
+      "capital": 10000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2012,
+      "capital": 15000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2012,
+      "capital": 15000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2012,
+      "capital": 15000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2012,
+      "capital": 20000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2012,
+      "capital": 20000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2012,
+      "capital": 20000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2015,
+      "capital": 5000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 27.7806,
+      "drawdown_pct": -17.597899704827668,
+      "fees": 455.37,
+      "orders": 77,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2015,
+      "capital": 5000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 4.780400000000018,
+      "drawdown_pct": -1.3126815331644948,
+      "fees": 77.98,
+      "orders": 14,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2015,
+      "capital": 5000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 5.160000000000009,
+      "drawdown_pct": -1.3126815331644948,
+      "fees": 78.0,
+      "orders": 14,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2015,
+      "capital": 10000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 56.267599999999995,
+      "drawdown_pct": -16.15791188641579,
+      "fees": 552.24,
+      "orders": 77,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2015,
+      "capital": 10000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 15.026399999999995,
+      "drawdown_pct": -2.248129663584586,
+      "fees": 287.08,
+      "orders": 48,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2015,
+      "capital": 10000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 14.8582,
+      "drawdown_pct": -2.141716617578948,
+      "fees": 305.18,
+      "orders": 51,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2015,
+      "capital": 15000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 34.82959999999999,
+      "drawdown_pct": -18.042760391451196,
+      "fees": 637.56,
+      "orders": 77,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2015,
+      "capital": 15000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 24.976200000000006,
+      "drawdown_pct": -3.0592925751115385,
+      "fees": 391.57,
+      "orders": 60,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2015,
+      "capital": 15000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 21.36706666666668,
+      "drawdown_pct": -3.016113571839063,
+      "fees": 403.94,
+      "orders": 62,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2015,
+      "capital": 20000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 39.467600000000004,
+      "drawdown_pct": -17.4429090499462,
+      "fees": 722.48,
+      "orders": 77,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2015,
+      "capital": 20000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 24.56750000000001,
+      "drawdown_pct": -2.319114987559523,
+      "fees": 405.5,
+      "orders": 57,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2015,
+      "capital": 20000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 23.052700000000016,
+      "drawdown_pct": -2.1368578581846265,
+      "fees": 425.46,
+      "orders": 60,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2018,
+      "capital": 5000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2018,
+      "capital": 5000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2018,
+      "capital": 5000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2018,
+      "capital": 10000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2018,
+      "capital": 10000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2018,
+      "capital": 10000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2018,
+      "capital": 15000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2018,
+      "capital": 15000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2018,
+      "capital": 15000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2018,
+      "capital": 20000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2018,
+      "capital": 20000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2018,
+      "capital": 20000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2020,
+      "capital": 5000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 7.8434000000000115,
+      "drawdown_pct": -7.502587443605712,
+      "fees": 334.83,
+      "orders": 58,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2020,
+      "capital": 5000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 9.155000000000001,
+      "drawdown_pct": -5.802600000000002,
+      "fees": 274.25,
+      "orders": 48,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2020,
+      "capital": 5000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 1.6952000000000078,
+      "drawdown_pct": -5.802600000000002,
+      "fees": 267.24,
+      "orders": 47,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2020,
+      "capital": 10000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 12.953099999999985,
+      "drawdown_pct": -7.203059699703552,
+      "fees": 362.69,
+      "orders": 53,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2020,
+      "capital": 10000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 14.77409999999999,
+      "drawdown_pct": -5.871000000000004,
+      "fees": 314.59,
+      "orders": 49,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2020,
+      "capital": 10000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 5.540499999999993,
+      "drawdown_pct": -5.871000000000004,
+      "fees": 331.95,
+      "orders": 52,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2020,
+      "capital": 15000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 13.176999999999994,
+      "drawdown_pct": -7.246461734124832,
+      "fees": 411.45,
+      "orders": 53,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2020,
+      "capital": 15000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 12.676933333333329,
+      "drawdown_pct": -5.745533333333331,
+      "fees": 370.46,
+      "orders": 51,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2020,
+      "capital": 15000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 5.195400000000006,
+      "drawdown_pct": -5.745533333333331,
+      "fees": 388.69,
+      "orders": 55,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2020,
+      "capital": 20000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 14.158799999999982,
+      "drawdown_pct": -7.711722867292958,
+      "fees": 465.24,
+      "orders": 53,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2020,
+      "capital": 20000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 13.91754999999999,
+      "drawdown_pct": -5.903150000000002,
+      "fees": 426.49,
+      "orders": 53,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2020,
+      "capital": 20000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 4.733649999999989,
+      "drawdown_pct": -5.903150000000002,
+      "fees": 458.27,
+      "orders": 59,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2022,
+      "capital": 5000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": -1.3447999999999904,
+      "drawdown_pct": -1.7382400866928882,
+      "fees": 68.48,
+      "orders": 12,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2022,
+      "capital": 5000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": -1.2137999999999871,
+      "drawdown_pct": -1.4548414577942204,
+      "fees": 66.93,
+      "orders": 12,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2022,
+      "capital": 5000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": -1.2137999999999871,
+      "drawdown_pct": -1.4548414577942204,
+      "fees": 66.93,
+      "orders": 12,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2022,
+      "capital": 10000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": -0.7033999999999985,
+      "drawdown_pct": -1.501728490583809,
+      "fees": 80.34,
+      "orders": 12,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2022,
+      "capital": 10000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.305500000000003,
+      "drawdown_pct": -0.6499494362713909,
+      "fees": 64.45,
+      "orders": 10,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2022,
+      "capital": 10000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.305500000000003,
+      "drawdown_pct": -0.6499494362713909,
+      "fees": 64.45,
+      "orders": 10,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2022,
+      "capital": 15000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": -0.7302000000000031,
+      "drawdown_pct": -1.7764860011847627,
+      "fees": 93.53,
+      "orders": 12,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2022,
+      "capital": 15000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": -0.15960000000000418,
+      "drawdown_pct": -0.9572244854769596,
+      "fees": 84.94,
+      "orders": 12,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2022,
+      "capital": 15000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": -0.15960000000000418,
+      "drawdown_pct": -0.9572244854769596,
+      "fees": 84.94,
+      "orders": 12,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2022,
+      "capital": 20000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": -0.8516500000000038,
+      "drawdown_pct": -1.6068176743493812,
+      "fees": 103.33,
+      "orders": 12,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2022,
+      "capital": 20000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": -0.17014999999999114,
+      "drawdown_pct": -0.9024806678644692,
+      "fees": 79.03,
+      "orders": 10,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2022,
+      "capital": 20000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": -0.17014999999999114,
+      "drawdown_pct": -0.9024806678644692,
+      "fees": 79.03,
+      "orders": 10,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2024,
+      "capital": 5000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2024,
+      "capital": 5000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2024,
+      "capital": 5000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2024,
+      "capital": 10000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2024,
+      "capital": 10000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2024,
+      "capital": 10000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2024,
+      "capital": 15000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2024,
+      "capital": 15000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2024,
+      "capital": 15000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2024,
+      "capital": 20000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2024,
+      "capital": 20000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2024,
+      "capital": 20000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "fees": 0.0,
+      "orders": 0,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2025,
+      "capital": 5000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": 0.4194000000000031,
+      "drawdown_pct": -8.411650428443274,
+      "fees": 444.03,
+      "orders": 79,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2025,
+      "capital": 5000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": -2.9266000000000014,
+      "drawdown_pct": -6.430306725901847,
+      "fees": 235.33,
+      "orders": 43,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2025,
+      "capital": 5000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 2.1347999999999923,
+      "drawdown_pct": -3.279600325829901,
+      "fees": 241.26,
+      "orders": 44,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2025,
+      "capital": 10000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": -2.1401000000000003,
+      "drawdown_pct": -12.344954811722285,
+      "fees": 497.61,
+      "orders": 79,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2025,
+      "capital": 10000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": -0.23819999999999952,
+      "drawdown_pct": -7.307413492461112,
+      "fees": 425.42,
+      "orders": 73,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2025,
+      "capital": 10000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 1.3970999999999956,
+      "drawdown_pct": -7.296517932299462,
+      "fees": 425.89,
+      "orders": 73,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2025,
+      "capital": 15000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": -3.610599999999997,
+      "drawdown_pct": -14.68064846377718,
+      "fees": 558.79,
+      "orders": 79,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2025,
+      "capital": 15000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": -0.45526666666667603,
+      "drawdown_pct": -7.650557033500382,
+      "fees": 466.49,
+      "orders": 73,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2025,
+      "capital": 15000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 1.0944666666666603,
+      "drawdown_pct": -7.652124459784426,
+      "fees": 467.03,
+      "orders": 73,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2025,
+      "capital": 20000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": -2.8138500000000066,
+      "drawdown_pct": -13.775313250565024,
+      "fees": 616.57,
+      "orders": 79,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2025,
+      "capital": 20000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": -0.8075000000000054,
+      "drawdown_pct": -8.861121797480164,
+      "fees": 528.3,
+      "orders": 77,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2025,
+      "capital": 20000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": 0.7459499999999952,
+      "drawdown_pct": -8.845904311382968,
+      "fees": 528.61,
+      "orders": 77,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2026,
+      "capital": 5000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": -8.073600000000003,
+      "drawdown_pct": -11.35249395364266,
+      "fees": 255.0,
+      "orders": 46,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2026,
+      "capital": 5000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": -6.306200000000006,
+      "drawdown_pct": -7.004226277560632,
+      "fees": 140.75,
+      "orders": 26,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2026,
+      "capital": 5000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": -6.0663999999999945,
+      "drawdown_pct": -6.766212806673099,
+      "fees": 140.76,
+      "orders": 26,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2026,
+      "capital": 10000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": -4.2593,
+      "drawdown_pct": -10.905234907323146,
+      "fees": 313.57,
+      "orders": 50,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2026,
+      "capital": 10000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": -3.649699999999989,
+      "drawdown_pct": -5.799174437680987,
+      "fees": 196.29,
+      "orders": 34,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2026,
+      "capital": 10000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": -3.145599999999993,
+      "drawdown_pct": -4.757484335112549,
+      "fees": 196.88,
+      "orders": 34,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2026,
+      "capital": 15000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": -0.5149333333333339,
+      "drawdown_pct": -9.717052819065785,
+      "fees": 367.2,
+      "orders": 52,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2026,
+      "capital": 15000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": -2.0512666666666735,
+      "drawdown_pct": -5.4570199512881,
+      "fees": 246.89,
+      "orders": 40,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2026,
+      "capital": 15000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": -0.8125999999999967,
+      "drawdown_pct": -3.45954616329478,
+      "fees": 247.09,
+      "orders": 40,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2026,
+      "capital": 20000,
+      "strategy": "baseline_v4",
+      "complete": true,
+      "return_pct": -4.682700000000006,
+      "drawdown_pct": -12.972345202432688,
+      "fees": 384.82,
+      "orders": 50,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2026,
+      "capital": 20000,
+      "strategy": "atr_size",
+      "complete": true,
+      "return_pct": -2.847500000000003,
+      "drawdown_pct": -6.7764082733209,
+      "fees": 299.58,
+      "orders": 46,
+      "missing_holding_days": 0
+    },
+    {
+      "year": 2026,
+      "capital": 20000,
+      "strategy": "atr_bracket",
+      "complete": true,
+      "return_pct": -1.603700000000008,
+      "drawdown_pct": -5.081192877156083,
+      "fees": 299.82,
+      "orders": 46,
+      "missing_holding_days": 0
+    }
+  ],
+  "v5_rust_archived_execution": [
+    {
+      "year": 2012,
+      "status": "cash_only",
+      "symbols": 0,
+      "expected_fills": 0,
+      "native_fills": 0,
+      "sequence_order_matches": true,
+      "original_final": 10000.0,
+      "rust_final": 10000.0,
+      "final_delta": 0.0,
+      "max_daily_equity_delta": 0.0,
+      "original_fees": 0.0,
+      "native_equivalent_cost": 0,
+      "fee_delta": 0.0,
+      "original_drawdown_pct": 0.0,
+      "rust_drawdown_pct": 0.0,
+      "original_corporate_actions": 0
+    },
+    {
+      "year": 2015,
+      "status": "passed",
+      "symbols": 38,
+      "expected_fills": 77,
+      "native_fills": 77,
+      "sequence_order_matches": true,
+      "original_final": 15626.76,
+      "rust_final": 15626.761199999999,
+      "final_delta": 0.0011999999987892807,
+      "max_daily_equity_delta": 0.01156,
+      "original_fees": 552.24,
+      "native_equivalent_cost": 552.2388,
+      "fee_delta": -0.0012000000000398359,
+      "original_drawdown_pct": -16.15791188641579,
+      "rust_drawdown_pct": -16.157935278678604,
+      "original_corporate_actions": 0
+    },
+    {
+      "year": 2018,
+      "status": "cash_only",
+      "symbols": 0,
+      "expected_fills": 0,
+      "native_fills": 0,
+      "sequence_order_matches": true,
+      "original_final": 10000.0,
+      "rust_final": 10000.0,
+      "final_delta": 0.0,
+      "max_daily_equity_delta": 0.0,
+      "original_fees": 0.0,
+      "native_equivalent_cost": 0,
+      "fee_delta": 0.0,
+      "original_drawdown_pct": 0.0,
+      "rust_drawdown_pct": 0.0,
+      "original_corporate_actions": 0
+    },
+    {
+      "year": 2020,
+      "status": "passed",
+      "symbols": 23,
+      "expected_fills": 53,
+      "native_fills": 53,
+      "sequence_order_matches": true,
+      "original_final": 11295.31,
+      "rust_final": 11295.29328,
+      "final_delta": -0.016719999999622814,
+      "max_daily_equity_delta": 0.0282,
+      "original_fees": 362.69,
+      "native_equivalent_cost": 362.70672,
+      "fee_delta": 0.01672000000002072,
+      "original_drawdown_pct": -7.203059699703552,
+      "rust_drawdown_pct": -7.203308262818009,
+      "original_corporate_actions": 0
+    },
+    {
+      "year": 2022,
+      "status": "passed",
+      "symbols": 6,
+      "expected_fills": 12,
+      "native_fills": 12,
+      "sequence_order_matches": true,
+      "original_final": 9929.66,
+      "rust_final": 9929.657690000002,
+      "final_delta": -0.002309999998033163,
+      "max_daily_equity_delta": 0.0118,
+      "original_fees": 80.34,
+      "native_equivalent_cost": 80.34231,
+      "fee_delta": 0.002309999999994261,
+      "original_drawdown_pct": -1.501728490583809,
+      "rust_drawdown_pct": -1.5017971314088663,
+      "original_corporate_actions": 0
+    },
+    {
+      "year": 2024,
+      "status": "cash_only",
+      "symbols": 0,
+      "expected_fills": 0,
+      "native_fills": 0,
+      "sequence_order_matches": true,
+      "original_final": 10000.0,
+      "rust_final": 10000.0,
+      "final_delta": 0.0,
+      "max_daily_equity_delta": 0.0,
+      "original_fees": 0.0,
+      "native_equivalent_cost": 0,
+      "fee_delta": 0.0,
+      "original_drawdown_pct": 0.0,
+      "rust_drawdown_pct": 0.0,
+      "original_corporate_actions": 0
+    },
+    {
+      "year": 2025,
+      "status": "passed",
+      "symbols": 40,
+      "expected_fills": 79,
+      "native_fills": 79,
+      "sequence_order_matches": true,
+      "original_final": 9785.99,
+      "rust_final": 9786.003210000003,
+      "final_delta": 0.01321000000280037,
+      "max_daily_equity_delta": 0.01321,
+      "original_fees": 497.61,
+      "native_equivalent_cost": 497.59679,
+      "fee_delta": -0.013210000000015043,
+      "original_drawdown_pct": -12.344954811722285,
+      "rust_drawdown_pct": -12.345025949168075,
+      "original_corporate_actions": 1
+    },
+    {
+      "year": 2026,
+      "status": "passed",
+      "symbols": 23,
+      "expected_fills": 50,
+      "native_fills": 50,
+      "sequence_order_matches": true,
+      "original_final": 9574.07,
+      "rust_final": 9574.083650000002,
+      "final_delta": 0.013650000002598972,
+      "max_daily_equity_delta": 0.01815,
+      "original_fees": 313.57,
+      "native_equivalent_cost": 313.55635,
+      "fee_delta": -0.013649999999984175,
+      "original_drawdown_pct": -10.905234907323146,
+      "rust_drawdown_pct": -10.904957400188021,
+      "original_corporate_actions": 2
+    }
+  ],
+  "v7_verification_note": "All four chronological 2008–2026 V7 replays complete and independent accounting audits passed; both ATR variants also passed separate risk audits. Additional costs stress the same fixed order quantities and do not rerun decisions. Historical diagnostic only; no live trading or guaranteed gains."
+}

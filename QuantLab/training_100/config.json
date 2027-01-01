@@ -1,0 +1,918 @@
+{
+  "trials": 100,
+  "features": [
+    "r5",
+    "r20",
+    "r60",
+    "vol20",
+    "vrel",
+    "liq",
+    "trend"
+  ],
+  "train_period": "2024",
+  "validation_period": "2025",
+  "diagnostic_period": "2026 already viewed; not fresh holdout",
+  "selection": "2025 mean rank IC",
+  "configs": [
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.04,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 5.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 5.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.06,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 1.0,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.04,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 1.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.04,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.1,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.1,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 48,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 5.0,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 1.0,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.1,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 48,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.1,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 5.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 48,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.1,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 5.0,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.015,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.0,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 5.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 5.0,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 1.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 48,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 1.0,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.04,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 1.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 5.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 15.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 5.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.08,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.0,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 15.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 15.0,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.08,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.1,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.1,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.04,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 0.1,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 0.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.08,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 0.1,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 5.0,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.06,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 15.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 5.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.1,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.0,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 5.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 1.0,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 15.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 15.0,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.08,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.1,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 48,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 5.0,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.025,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 15.0,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 5.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.08,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.1,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.06,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.025,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 5.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.04,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 1.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 0.1,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.08,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 15.0,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 15.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 15.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 1.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.08,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 0.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.06,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.0,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 5.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.025,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 0.1,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 48,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.04,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.1,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.08,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 1.0,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 5.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 15.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 1.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.1,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.08,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.0,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 0.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.1,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.08,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.1,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 0.0,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.06,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.1,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 48,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.1,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.025,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 5.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 24,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.08,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 5.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 15.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 5.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.025,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 15.0,
+      "max_depth": 5
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 0.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 5.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 48,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.1,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 120,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 0.1,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.08,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 5.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.08,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 5.0,
+      "max_depth": 3
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 15.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 32,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.04,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 15.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 220,
+      "learning_rate": 0.04,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 1.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.04,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 0.1,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 16,
+      "min_data_in_leaf": 400,
+      "learning_rate": 0.08,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.9,
+      "lambda_l2": 0.0,
+      "max_depth": 6
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.08,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 15.0,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 7,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.015,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 15.0,
+      "max_depth": -1
+    },
+    {
+      "num_leaves": 48,
+      "min_data_in_leaf": 80,
+      "learning_rate": 0.015,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 0.75,
+      "lambda_l2": 5.0,
+      "max_depth": 4
+    },
+    {
+      "num_leaves": 64,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.025,
+      "feature_fraction": 0.85,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 0.0,
+      "max_depth": 8
+    },
+    {
+      "num_leaves": 12,
+      "min_data_in_leaf": 700,
+      "learning_rate": 0.06,
+      "feature_fraction": 0.72,
+      "bagging_fraction": 1.0,
+      "lambda_l2": 1.0,
+      "max_depth": 8
+    }
+  ]
+}

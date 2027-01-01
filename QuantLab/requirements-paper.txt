@@ -1,0 +1,7 @@
+# Observed original environment versions, not cross-platform lockfile.
+numpy==2.6.0
+pandas==3.1.2
+requests==2.34.2
+vnpy==4.5.0
+vnpy_paperaccount==1.0.6
+tzdata==2026.6

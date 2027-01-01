@@ -1,0 +1,531 @@
+{
+  "method": "Read-only V6 frozen equity, annual, ledger and audited fee stress diagnostics. No parameter changes, trades or counterfactual strategy rerun. Fixed V7 criteria saved before V7 inspection; V6 diagnostic gate application cannot prove prospective generalization. Leave-one-year and 2015 omission multiply only observed annual factors; actual capital, positions, and fee decisions across boundaries depend on omitted history, so this is not a tradable counterfactual. No bootstrap reported: 19 annual observations and shared historical selection make resampled confidence intervals misleading.",
+  "benchmark": {
+    "preperiod_last_available_date": "2007-12-28",
+    "unadjusted_close": 5338.275390625,
+    "method": "CSI300 price index, no dividends or trading costs, normalized by actual last available 2007-12-28 close, not investable",
+    "ending": 7466.450694918808,
+    "return_pct": -25.33549305081192,
+    "drawdown_pct": -71.601046590077,
+    "cagr_pct": -1.5259499294049572
+  },
+  "benchmark_annual_returns": {
+    "2008": -65.94926512798015,
+    "2009": 96.71236855800834,
+    "2010": -12.512934588179503,
+    "2011": -25.014504863884433,
+    "2012": 7.554539246004044,
+    "2013": -7.646835928705764,
+    "2014": 51.659466460889305,
+    "2015": 5.583374956313558,
+    "2016": -11.281786006719374,
+    "2017": 21.77511668143468,
+    "2018": -25.309791595083432,
+    "2019": 36.0695051639943,
+    "2020": 27.210660008758513,
+    "2021": -5.198637035865794,
+    "2022": -21.632759307849835,
+    "2023": -11.378244947740402,
+    "2024": 14.683324055480584,
+    "2025": 17.663144096524675,
+    "2026": -13.912556102238893
+  },
+  "groups": [
+    {
+      "variant": "lowrisk",
+      "source_directory": "lowrisk_verified",
+      "ending_nav": 14499.62,
+      "return_pct": 44.996199999999995,
+      "cagr_pct": 1.9748786588731582,
+      "full_max_drawdown_pct": -18.65321293074924,
+      "fees": 2050.72,
+      "orders": 292,
+      "cash_days": 2775,
+      "sessions": 4618,
+      "cash_pct": 60.090948462537895,
+      "annual_positive": 11,
+      "annual_zero": 1,
+      "annual_negative": 7,
+      "year2015_return_pct": 17.559232024379522,
+      "observed_excluding_2015_return_pct": 23.33884587637547,
+      "leave_one_year_out_worst": {
+        "omitted_year": 2014,
+        "observed_return_pct": 23.316650900886525
+      },
+      "rolling": {
+        "3": {
+          "n": 17,
+          "positive": 13,
+          "negative": 4,
+          "zero": 0,
+          "min_pct": -7.142661786438797,
+          "max_pct": 32.33353341519427,
+          "median_pct": 6.033299999999997
+        },
+        "5": {
+          "n": 15,
+          "positive": 12,
+          "negative": 3,
+          "zero": 0,
+          "min_pct": -4.673781663880683,
+          "max_pct": 38.78703672670143,
+          "median_pct": 8.323658656482525
+        }
+      },
+      "fee_stress": {
+        "5": {
+          "added_cost": 305.74,
+          "ending_nav": 14193.88,
+          "return_pct": 41.93880000000001,
+          "max_drawdown_pct": -19.077183283182364,
+          "minimum_adjusted_cash": 4391.58,
+          "cash_feasible_ledger": true
+        },
+        "10": {
+          "added_cost": 611.43,
+          "ending_nav": 13888.19,
+          "return_pct": 38.8819,
+          "max_drawdown_pct": -19.507957703367516,
+          "minimum_adjusted_cash": 4353.02,
+          "cash_feasible_ledger": true
+        }
+      },
+      "blocks": [
+        {
+          "variant": "lowrisk",
+          "start_year": 2008,
+          "end_year": 2014,
+          "start_nav": 10000.0,
+          "end_nav": 11576.93,
+          "return_pct": 15.769300000000008,
+          "cagr_pct": 2.1138786298850354,
+          "max_drawdown_pct": -12.421024355141563,
+          "benchmark_return_pct": -33.80437048628401,
+          "benchmark_drawdown_pct": -71.601046590077,
+          "cash_days": 1137,
+          "sessions": 1702,
+          "cash_pct": 66.80376028202116,
+          "fees": 857.84,
+          "orders": 127
+        },
+        {
+          "variant": "lowrisk",
+          "start_year": 2015,
+          "end_year": 2019,
+          "start_nav": 11576.93,
+          "end_nav": 13829.0,
+          "return_pct": 19.453084712441026,
+          "cagr_pct": 3.619018407330765,
+          "max_drawdown_pct": -18.65321293074924,
+          "benchmark_return_pct": 15.928805602052233,
+          "benchmark_drawdown_pct": -46.69613883798481,
+          "cash_days": 605,
+          "sessions": 1219,
+          "cash_pct": 49.63084495488105,
+          "fees": 581.76,
+          "orders": 80
+        },
+        {
+          "variant": "lowrisk",
+          "start_year": 2020,
+          "end_year": 2026,
+          "start_nav": 13829.0,
+          "end_nav": 14499.62,
+          "return_pct": 4.849374502856318,
+          "cagr_pct": 0.6787877589836233,
+          "max_drawdown_pct": -8.104802625037289,
+          "benchmark_return_pct": -2.7043276565683283,
+          "benchmark_drawdown_pct": -45.6026195482254,
+          "cash_days": 1033,
+          "sessions": 1697,
+          "cash_pct": 60.872127283441365,
+          "fees": 611.12,
+          "orders": 85
+        }
+      ],
+      "v7_like_historical_gates": {
+        "complete_audit": true,
+        "positive_full_return": true,
+        "positive_10bp_stress_cash_feasible": true,
+        "drawdown_le_25pct": true,
+        "blocks_positive_majority": true,
+        "no_block_loss_over_15pct": true,
+        "rolling3_and_5_positive_majority": true,
+        "exclude_2015_observed_return_positive": true
+      },
+      "v7_like_gates_all_observable": true
+    },
+    {
+      "variant": "ml",
+      "source_directory": "ml_verified",
+      "ending_nav": 11217.07,
+      "return_pct": 12.1707,
+      "cagr_pct": 0.6063661980588053,
+      "full_max_drawdown_pct": -32.63370965215611,
+      "fees": 4517.83,
+      "orders": 642,
+      "cash_days": 2672,
+      "sessions": 4618,
+      "cash_pct": 57.860545690775226,
+      "annual_positive": 9,
+      "annual_zero": 1,
+      "annual_negative": 9,
+      "year2015_return_pct": 19.72612849730797,
+      "observed_excluding_2015_return_pct": -6.310592843965434,
+      "leave_one_year_out_worst": {
+        "omitted_year": 2015,
+        "observed_return_pct": -6.310592843965434
+      },
+      "rolling": {
+        "3": {
+          "n": 17,
+          "positive": 7,
+          "negative": 10,
+          "zero": 0,
+          "min_pct": -16.887382624629243,
+          "max_pct": 27.307300720691096,
+          "median_pct": -0.38565608887151104
+        },
+        "5": {
+          "n": 15,
+          "positive": 9,
+          "negative": 6,
+          "zero": 0,
+          "min_pct": -15.690287569712746,
+          "max_pct": 28.22192150586651,
+          "median_pct": 1.3541951118837714
+        }
+      },
+      "fee_stress": {
+        "5": {
+          "added_cost": 675.7,
+          "ending_nav": 10541.37,
+          "return_pct": 5.413699999999988,
+          "max_drawdown_pct": -35.82349430164135,
+          "minimum_adjusted_cash": 4033.24,
+          "cash_feasible_ledger": true
+        },
+        "10": {
+          "added_cost": 1351.13,
+          "ending_nav": 9865.94,
+          "return_pct": -1.340600000000014,
+          "max_drawdown_pct": -39.09624957486938,
+          "minimum_adjusted_cash": 3361.08,
+          "cash_feasible_ledger": true
+        }
+      },
+      "blocks": [
+        {
+          "variant": "ml",
+          "start_year": 2008,
+          "end_year": 2014,
+          "start_nav": 10000.0,
+          "end_nav": 11246.15,
+          "return_pct": 12.461499999999992,
+          "cagr_pct": 1.6918779143390017,
+          "max_drawdown_pct": -11.50833686380215,
+          "benchmark_return_pct": -33.80437048628401,
+          "benchmark_drawdown_pct": -71.601046590077,
+          "cash_days": 1121,
+          "sessions": 1702,
+          "cash_pct": 65.86368977673325,
+          "fees": 1345.58,
+          "orders": 195
+        },
+        {
+          "variant": "ml",
+          "start_year": 2015,
+          "end_year": 2019,
+          "start_nav": 11246.15,
+          "end_nav": 13582.51,
+          "return_pct": 20.77475402693367,
+          "cagr_pct": 3.8473054630546955,
+          "max_drawdown_pct": -20.549959637095327,
+          "benchmark_return_pct": 15.928805602052233,
+          "benchmark_drawdown_pct": -46.69613883798481,
+          "cash_days": 524,
+          "sessions": 1219,
+          "cash_pct": 42.986054142739945,
+          "fees": 1471.07,
+          "orders": 200
+        },
+        {
+          "variant": "ml",
+          "start_year": 2020,
+          "end_year": 2026,
+          "start_nav": 13582.51,
+          "end_nav": 11217.07,
+          "return_pct": -17.415337813114075,
+          "cagr_pct": -2.696494814737449,
+          "max_drawdown_pct": -20.760760193307924,
+          "benchmark_return_pct": -2.7043276565683283,
+          "benchmark_drawdown_pct": -45.6026195482254,
+          "cash_days": 1027,
+          "sessions": 1697,
+          "cash_pct": 60.51856216853271,
+          "fees": 1701.18,
+          "orders": 247
+        }
+      ],
+      "v7_like_historical_gates": {
+        "complete_audit": true,
+        "positive_full_return": true,
+        "positive_10bp_stress_cash_feasible": false,
+        "drawdown_le_25pct": false,
+        "blocks_positive_majority": true,
+        "no_block_loss_over_15pct": false,
+        "rolling3_and_5_positive_majority": false,
+        "exclude_2015_observed_return_positive": false
+      },
+      "v7_like_gates_all_observable": false
+    },
+    {
+      "variant": "momentum",
+      "source_directory": "momentum_recheck",
+      "ending_nav": 6024.86,
+      "return_pct": -39.751400000000004,
+      "cagr_pct": -2.631776327996971,
+      "full_max_drawdown_pct": -52.5587753343995,
+      "fees": 3287.93,
+      "orders": 514,
+      "cash_days": 2789,
+      "sessions": 4618,
+      "cash_pct": 60.394110004330884,
+      "annual_positive": 6,
+      "annual_zero": 1,
+      "annual_negative": 12,
+      "year2015_return_pct": -8.619776790068412,
+      "observed_excluding_2015_return_pct": -34.06822845946833,
+      "leave_one_year_out_worst": {
+        "omitted_year": 2009,
+        "observed_return_pct": -47.43264678629324
+      },
+      "rolling": {
+        "3": {
+          "n": 17,
+          "positive": 2,
+          "negative": 15,
+          "zero": 0,
+          "min_pct": -23.286251430856066,
+          "max_pct": 18.032800000000005,
+          "median_pct": -12.893397871651025
+        },
+        "5": {
+          "n": 15,
+          "positive": 1,
+          "negative": 14,
+          "zero": 0,
+          "min_pct": -23.69240656515721,
+          "max_pct": 7.729599999999981,
+          "median_pct": -14.854413271747024
+        }
+      },
+      "fee_stress": {
+        "5": {
+          "added_cost": 366.64,
+          "ending_nav": 5658.22,
+          "return_pct": -43.41780000000001,
+          "max_drawdown_pct": -55.38659505250426,
+          "minimum_adjusted_cash": 2428.91,
+          "cash_feasible_ledger": true
+        },
+        "10": {
+          "added_cost": 732.84,
+          "ending_nav": 5292.02,
+          "return_pct": -47.079800000000006,
+          "max_drawdown_pct": -58.21846481071662,
+          "minimum_adjusted_cash": 2092.39,
+          "cash_feasible_ledger": true
+        }
+      },
+      "blocks": [
+        {
+          "variant": "momentum",
+          "start_year": 2008,
+          "end_year": 2014,
+          "start_nav": 10000.0,
+          "end_nav": 10047.94,
+          "return_pct": 0.4793999999999965,
+          "cagr_pct": 0.06834542165270463,
+          "max_drawdown_pct": -25.927290795086154,
+          "benchmark_return_pct": -33.80437048628401,
+          "benchmark_drawdown_pct": -71.601046590077,
+          "cash_days": 1147,
+          "sessions": 1702,
+          "cash_pct": 67.3913043478261,
+          "fees": 1084.06,
+          "orders": 161
+        },
+        {
+          "variant": "momentum",
+          "start_year": 2015,
+          "end_year": 2019,
+          "start_nav": 10047.94,
+          "end_nav": 8900.32,
+          "return_pct": -11.421445589842305,
+          "cagr_pct": -2.3964266888339303,
+          "max_drawdown_pct": -29.737001019254137,
+          "benchmark_return_pct": 15.928805602052233,
+          "benchmark_drawdown_pct": -46.69613883798481,
+          "cash_days": 530,
+          "sessions": 1219,
+          "cash_pct": 43.47826086956522,
+          "fees": 978.98,
+          "orders": 152
+        },
+        {
+          "variant": "momentum",
+          "start_year": 2020,
+          "end_year": 2026,
+          "start_nav": 8900.32,
+          "end_nav": 6024.86,
+          "return_pct": -32.30737771226203,
+          "cagr_pct": -5.421674688225709,
+          "max_drawdown_pct": -36.016422656128874,
+          "benchmark_return_pct": -2.7043276565683283,
+          "benchmark_drawdown_pct": -45.6026195482254,
+          "cash_days": 1112,
+          "sessions": 1697,
+          "cash_pct": 65.52740129640542,
+          "fees": 1224.89,
+          "orders": 201
+        }
+      ],
+      "v7_like_historical_gates": {
+        "complete_audit": true,
+        "positive_full_return": false,
+        "positive_10bp_stress_cash_feasible": false,
+        "drawdown_le_25pct": false,
+        "blocks_positive_majority": false,
+        "no_block_loss_over_15pct": false,
+        "rolling3_and_5_positive_majority": false,
+        "exclude_2015_observed_return_positive": false
+      },
+      "v7_like_gates_all_observable": false
+    },
+    {
+      "variant": "quality",
+      "source_directory": "quality_verified",
+      "ending_nav": 19323.55,
+      "return_pct": 93.23549999999999,
+      "cagr_pct": 3.528166892565343,
+      "full_max_drawdown_pct": -16.28037278449097,
+      "fees": 2289.62,
+      "orders": 302,
+      "cash_days": 2770,
+      "sessions": 4618,
+      "cash_pct": 59.98267648332612,
+      "annual_positive": 10,
+      "annual_zero": 1,
+      "annual_negative": 8,
+      "year2015_return_pct": 51.32997765017884,
+      "observed_excluding_2015_return_pct": 27.69148783375355,
+      "leave_one_year_out_worst": {
+        "omitted_year": 2015,
+        "observed_return_pct": 27.69148783375355
+      },
+      "rolling": {
+        "3": {
+          "n": 17,
+          "positive": 12,
+          "negative": 5,
+          "zero": 0,
+          "min_pct": -7.118414549944097,
+          "max_pct": 72.299862562032,
+          "median_pct": 6.635368976906242
+        },
+        "5": {
+          "n": 15,
+          "positive": 13,
+          "negative": 2,
+          "zero": 0,
+          "min_pct": -1.6191491392751445,
+          "max_pct": 87.15833795141552,
+          "median_pct": 6.306783484340528
+        }
+      },
+      "fee_stress": {
+        "5": {
+          "added_cost": 405.78,
+          "ending_nav": 18917.77,
+          "return_pct": 89.1777,
+          "max_drawdown_pct": -16.74633122899528,
+          "minimum_adjusted_cash": 4550.3,
+          "cash_feasible_ledger": true
+        },
+        "10": {
+          "added_cost": 811.57,
+          "ending_nav": 18511.98,
+          "return_pct": 85.11979999999998,
+          "max_drawdown_pct": -17.22064522264222,
+          "minimum_adjusted_cash": 4542.92,
+          "cash_feasible_ledger": true
+        }
+      },
+      "blocks": [
+        {
+          "variant": "quality",
+          "start_year": 2008,
+          "end_year": 2014,
+          "start_nav": 10000.0,
+          "end_nav": 11941.93,
+          "return_pct": 19.419300000000007,
+          "cagr_pct": 2.567706840747519,
+          "max_drawdown_pct": -13.58758618858078,
+          "benchmark_return_pct": -33.80437048628401,
+          "benchmark_drawdown_pct": -71.601046590077,
+          "cash_days": 1137,
+          "sessions": 1702,
+          "cash_pct": 66.80376028202116,
+          "fees": 860.31,
+          "orders": 125
+        },
+        {
+          "variant": "quality",
+          "start_year": 2015,
+          "end_year": 2019,
+          "start_nav": 11941.93,
+          "end_nav": 19751.56,
+          "return_pct": 65.39671560627136,
+          "cagr_pct": 10.58733091227515,
+          "max_drawdown_pct": -10.969703152096299,
+          "benchmark_return_pct": 15.928805602052233,
+          "benchmark_drawdown_pct": -46.69613883798481,
+          "cash_days": 575,
+          "sessions": 1219,
+          "cash_pct": 47.16981132075472,
+          "fees": 617.84,
+          "orders": 74
+        },
+        {
+          "variant": "quality",
+          "start_year": 2020,
+          "end_year": 2026,
+          "start_nav": 19751.56,
+          "end_nav": 19323.55,
+          "return_pct": -2.166968077458198,
+          "cagr_pct": -0.3124809908762183,
+          "max_drawdown_pct": -15.619899894397815,
+          "benchmark_return_pct": -2.7043276565683283,
+          "benchmark_drawdown_pct": -45.6026195482254,
+          "cash_days": 1058,
+          "sessions": 1697,
+          "cash_pct": 62.345315262227466,
+          "fees": 811.47,
+          "orders": 103
+        }
+      ],
+      "v7_like_historical_gates": {
+        "complete_audit": true,
+        "positive_full_return": true,
+        "positive_10bp_stress_cash_feasible": true,
+        "drawdown_le_25pct": true,
+        "blocks_positive_majority": true,
+        "no_block_loss_over_15pct": true,
+        "rolling3_and_5_positive_majority": true,
+        "exclude_2015_observed_return_positive": true
+      },
+      "v7_like_gates_all_observable": true
+    }
+  ]
+}

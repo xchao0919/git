@@ -1,0 +1,37 @@
+{
+  "seed_source": "V6 cache_quality, SQLite read-only consistent backup",
+  "seed_hash": "8c00b044e6c2dc32a78aa2281b4f3add6ab45d7f1d7d357cb1920279f85908e9",
+  "cached_symbol_years": 3257,
+  "engine_hash": "9453f2a800f6c289ed7508b9b946763f77ab41267106dd3840acfb599fcf9417",
+  "audit_hash": "21aec4067af7c9c627d2790f4c6272c955c5007d1628ef0380e762c488286ff9",
+  "quality_signals_hash": "dd8555dd8401627a55bdb2243edd253e218a55d630afeb28a62baed487115a34",
+  "baseline": "V6 quality_verified",
+  "no_tuning": true,
+  "interval": [
+    "2008-01-01",
+    "2026-12-31"
+  ],
+  "capital": 10000,
+  "common": {
+    "weeks": 4,
+    "phase": 0,
+    "buffer": 20,
+    "weight": 0.2,
+    "max_positions": 3,
+    "trend": true,
+    "trend_window": 120,
+    "drawdown_stop": 0.15,
+    "cooldown": 20
+  },
+  "variants": {
+    "atr_size": {
+      "atr_size": true,
+      "atr_bracket": false
+    },
+    "atr_bracket": {
+      "atr_size": true,
+      "atr_bracket": true
+    }
+  },
+  "atr": "14 valid preceding sessions normalized true range; risk budget 1% NAV at 2 ATR stops; bracket 2 ATR stop, 3 ATR target; prior close then next open."
+}

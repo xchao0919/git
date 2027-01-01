@@ -1,0 +1,19 @@
+{
+  "hypotheses": {
+    "dual_index": "V6 quality ranking, require prior close above corresponding 120-day moving average for BOTH CSI300 and CSI500; a broad-market regime filter; no tuning",
+    "equalweight": "50/50 independently computed defensive quality and annual rolling ML rank, predeclared by signal manifest; V6 regime/execution unchanged"
+  },
+  "common": {
+    "capital": 10000,
+    "weeks": 4,
+    "buffer": 20,
+    "max_positions": 3,
+    "weight": 0.2,
+    "trend_window": 120,
+    "drawdown_stop": 0.15,
+    "cooldown": 20
+  },
+  "period": "2008-01-01..2026-12-31, continuously linked",
+  "status": "predeclared research only, both outcomes reported; 2027 frozen",
+  "source": "V6 verified engine copied; public prices, read-only V6 caches seeded in isolated V7 cache"
+}
