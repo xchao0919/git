@@ -1,0 +1,30 @@
+{
+  "name": "@xchao0919/courseware-downloader",
+  "version": "1.1.0",
+  "description": "Browser scripts for explicitly selecting and saving authorized course attachments. Not an automated downloader.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xchao0919/git.git",
+    "directory": "courseware-downloader"
+  },
+  "homepage": "https://github.com/xchao0919/git/tree/main/courseware-downloader",
+  "files": [
+    "chaoxing-download.user.js",
+    "chaoxing-ppt-download.js",
+    "tronclass-download.user.js",
+    "tronclass-ppt-download.js",
+    "test_selection.cjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test_selection.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

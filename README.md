@@ -15,6 +15,13 @@
 | 📄 **学术报告与论文排版 Skill** | Agent Skill · Word 模板、参考文献与交叉引用 | [Skill 说明](skills/README.md) · [下载包](skills/academic-report-word-skill.zip) |
 | ⚙️ **配置与附件** | 工具配置及 Excalidraw 设计资料 | [配置](config/) · [附件](附件/) |
 
+## 版本分支与下载
+
+- **main**：经过核验的正式公开源码；**develop**：后续开发与测试的集成分支。
+- **[Releases](https://github.com/xchao0919/git/releases)** / **[Tags](https://github.com/xchao0919/git/tags)**：按独立项目追踪版本，而不是把多项目误当一个应用。
+- **[Packages](https://github.com/xchao0919/git/packages)**：课件脚本以 npm 文件包分发；Skill 及量化研究分别通过 ZIP 和源码快照分发。
+- [版本规则、发布流程和项目边界](RELEASES.md)
+
 ## 最新项目进展
 
 截至 2027-01-02：

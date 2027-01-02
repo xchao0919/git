@@ -1,0 +1,97 @@
+name: Publish project version
+on:
+  push:
+    tags:
+      - 'courseware-downloader-v*'
+      - 'academic-report-word-v*'
+      - 'quantlab-v*'
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          persist-credentials: false
+      - name: Validate and prepare release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/release"
+          mkdir -p "$out"
+          tag="$GITHUB_REF_NAME"
+          [[ "$tag" =~ ^(courseware-downloader|academic-report-word|quantlab)-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          case "$tag" in
+            courseware-downloader-v*)
+              version="${tag#courseware-downloader-v}"
+              test "$(node -p "require('./courseware-downloader/package.json').version")" = "$version"
+              (cd courseware-downloader && npm test)
+              git archive --format=zip --prefix=courseware-downloader/ -o "$out/courseware-downloader-$version.zip" HEAD:courseware-downloader
+              printf '%s\n' 'Courseware browser scripts: manual selection of authorized attachments only. Offline tests required. No automatic downloading, access bypass, or course data included.' > "$out/notes.md"
+              echo "Courseware downloader $version" > "$out/title"
+              ;;
+            academic-report-word-v*)
+              version="${tag#academic-report-word-v}"
+              python -m zipfile -t skills/academic-report-word-skill.zip
+              cp skills/academic-report-word-skill.zip "$out/academic-report-word-$version.zip"
+              cp skills/academic-report-word-methodology.md "$out/academic-report-word-methodology-$version.md"
+              printf '%s\n' 'Portable Word academic report Skill and methodology: template fidelity, heading hierarchy, numbered bibliography and clickable cross-references. No personal documents included.' > "$out/notes.md"
+              echo "Academic report Word Skill $version" > "$out/title"
+              ;;
+            quantlab-v*)
+              version="${tag#quantlab-v}"
+              (cd QuantLab/adata_shadow && python -B -m unittest -v test_shadow)
+              git archive --format=zip --prefix=QuantLab/ -o "$out/QuantLab-research-$version.zip" HEAD:QuantLab
+              printf '%s\n' 'Educational research prerelease: V4–V7 historical diagnostics plus isolated AData data-quality tests. No actual trading, paper ledgers, private deployment artifacts, raw market data or trained weights. Market-hours validation pending.' > "$out/notes.md"
+              echo "QuantLab research $version (prerelease)" > "$out/title"
+              ;;
+          esac
+          (cd "$out" && sha256sum *.zip *.md | grep -v 'notes.md$' > SHA256SUMS.txt)
+      - name: Publish release for existing tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/release"
+          tag="$GITHUB_REF_NAME"
+          # Existing tags are immutable; failed retries must not overwrite a release.
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; no overwrite."
+            exit 0
+          fi
+          shopt -s nullglob
+          files=("$out"/*.zip "$out"/academic-report-word-methodology-*.md "$out"/SHA256SUMS.txt)
+          opts=()
+          if [[ "$tag" == quantlab-v* ]]; then opts+=(--prerelease --latest=false); fi
+          gh release create "$tag" "${files[@]}" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$(cat "$out/title")" --notes-file "$out/notes.md" "${opts[@]}"
+  npm-package:
+    if: startsWith(github.ref_name, 'courseware-downloader-v')
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          persist-credentials: false
+      - name: Test and publish the scoped package
+        working-directory: courseware-downloader
+        shell: bash
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#courseware-downloader-v}"
+          test "$(node -p "require('./package.json').version")" = "$version"
+          npm test
+          npm pack --dry-run --ignore-scripts
+          export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/project.npmrc"
+          printf '%s\n' '@xchao0919:registry=https://npm.pkg.github.com' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
+          npm publish --ignore-scripts --registry=https://npm.pkg.github.com

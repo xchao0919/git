@@ -9,6 +9,16 @@
 | 超星学习通（Chaoxing） | [chaoxing-download.user.js](./chaoxing-download.user.js) | [chaoxing-ppt-download.js](./chaoxing-ppt-download.js) |
 | 一网畅学（Tronclass，上理工 1906） | [tronclass-download.user.js](./tronclass-download.user.js) | [tronclass-ppt-download.js](./tronclass-ppt-download.js) |
 
+## 版本与分发
+
+当前脚本版本 **1.1.0**。在 [GitHub Releases](https://github.com/xchao0919/git/releases) 可按版本下载独立 ZIP；也可从 GitHub Packages 获取同版本 npm 文件包（GitHub npm registry 可能需要身份认证）。
+
+```sh
+npm pack @xchao0919/courseware-downloader@1.1.0 --registry=https://npm.pkg.github.com
+```
+
+解压后按下面的浏览器安装步骤使用。npm 包只是分发脚本和离线测试，不会通过 npm 安装或运行课件工具，也没有自动下载命令。
+
 ## 快速选择
 
 - 经常在课程页面使用：选油猴版，安装一次，后续进入对应平台打开「课件选择」。
