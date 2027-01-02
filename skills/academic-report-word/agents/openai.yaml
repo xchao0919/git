@@ -1,0 +1,4 @@
+interface:
+  display_name: "学术报告与论文规范"
+  short_description: "按院校和教师模板规范严肃学术报告、论文与实训作业的版式、引用和图表"
+  default_prompt: "按提供的模板及引用规范，制作或修订学术报告，并核验交叉引用和版式。"

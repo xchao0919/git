@@ -12,6 +12,7 @@
 | 🌐 **AXIS K1** | 工业设备静态网页 · 设计原型 | [设计说明](cc内容/axis-k1-landing/README.md) · [定稿页面](cc内容/axis-k1-landing/prod.html) |
 | 📱 **打卡小程序** | 微信小程序 + 云开发 · 项目源码 | [配置与部署](cc内容/打卡小程序/README.md) |
 | 📖 **开发学习文档** | Claude、Codex、Skills 学习笔记 | [文档目录](cc内容/docs/) · [Skills 指南](cc内容/06-17-skills使用指南.md) |
+| 📄 **学术报告与论文排版 Skill** | Agent Skill · Word 模板、参考文献与交叉引用 | [Skill 说明](skills/README.md) · [下载包](skills/academic-report-word-skill.zip) |
 | ⚙️ **配置与附件** | 工具配置及 Excalidraw 设计资料 | [配置](config/) · [附件](附件/) |
 
 ## 最新项目进展
@@ -36,6 +37,7 @@
 │   ├── talyx_reference/         # 可选外部终端适配器
 │   └── docs/                    # 脱敏汇总、清单与历史报告
 ├── courseware-downloader/       # 课件选择下载工具
+├── skills/                     # 可移植 Agent Skills
 ├── cc内容/
 │   ├── axis-k1-landing/         # 静态网页设计
 │   ├── 打卡小程序/              # 小程序与云函数
