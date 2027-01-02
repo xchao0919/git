@@ -2,7 +2,7 @@
 
 A local, educational A-share quantitative research and virtual-paper replay project. AKShare and public issuer announcements provide data; Qlib/LightGBM provide historical feature/model research; BaoStock supports historical execution audits; Backtesting.py and VeighNa PaperAccount support earlier demonstrations. No broker/account integration or real trading is provided in this export. Historical results can be found in [aggregate report](docs/historical_summary.html) and [JSON](docs/historical_aggregates.json).
 
-## Current research status (2027-01-01)
+## Current research status (2027-01-02)
 
 | Stage | Purpose | Evidence |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ A local, educational A-share quantitative research and virtual-paper replay proj
 | V5 | Execution robustness, volatility controls and optional Rust parity | [Volatility research](research_v5/volatility/) · [Rust validation](research_v5/rust_validation/) |
 | V6 | Continuous historical portfolios, without annual capital resets | [Replay and audit](research_v6/execution/) |
 | V7 | Predeclared risk and ensemble comparisons | [Criteria](research_v7/robustness/v7_fixed_admission_criteria.json) · [Comparison](research_v7/robustness/v7_comparison.json) |
+| AData shadow | Independent source-quality diagnostic (read-only references; no account or strategy writes) | [Module and test findings](adata_shadow/README.md) — 14 offline tests passed; non-trading-day network observations require market-hours validation |
 | 2027 | Independent prospective paper-only test prepared outside this repository | No prospective results yet; not reproducible from this public snapshot |
 
 The private forward evaluation separates daily and intraday simulated accounts, keeps the initial model and strategy rules frozen, and records new candidate research separately. Automated data collection, public-announcement observation, training, read-only monitoring and validated backup are operational responsibilities; none imply live investment execution. Private service configuration, addresses, credentials, state, live data and trained model artifacts are deliberately excluded. No private dashboard is linked here.
@@ -23,6 +24,7 @@ The V7 comparisons are diagnostic. They include both positive and negative years
 - `research_v5/`: frozen historical scores, ATR sizing/close-trigger experiments, Rust conformance and synthetic boundaries.
 - `research_v6/`: continuous 2008–2026 historical simulations, fixed factor signals, rolling ML, independent accounting/source audit.
 - `research_v7/`: four fixed risk/ensemble/market-regime variants (ATR sizing, ATR brackets, dual-index gate, equal-weight factor ensemble). All completed the 2008–2026 chronological replay and passed independent accounting audits, with separate ATR risk audits for the two ATR variants. This is a historical diagnostic, not validated profitability.
+- `adata_shadow/`: optional isolated AData 2.9.8 market/financial data quality checks, bounded sample collection, offline synthetic regression tests and limitations. No production integration.
 - `talyx_reference/`: project-specific optional adapters only. Talyx source, binaries and datasets are **not** included. Install separately from its official repository, follow its license, and configure `TALYX_TERMINAL_ROOT` to the installed package root before running the reference experiments.
 
 ## Quick start
@@ -38,7 +40,7 @@ python -m venv .venv-research
 python -m pip install -r requirements-research.txt
 ```
 
-Do not run the paper-account or collector entry points without reviewing prerequisites and data-provider terms. The demo and paper dependency sets are separate.
+Do not run the paper-account or collector entry points without reviewing prerequisites and data-provider terms. The demo and paper dependency sets are separate. For the optional AData diagnostic, read its [independent quick start and test findings](adata_shadow/README.md); use its separate pinned environment.
 
 ## Requirements and bring-your-own-data
 

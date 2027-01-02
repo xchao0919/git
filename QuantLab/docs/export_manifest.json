@@ -468,6 +468,24 @@
       "bytes": 17364,
       "portable_path_rewrite": false,
       "sha256": "4c2c9f08a18b3488046a65c409619b26f28f92a2048b7a53fd73c1bff6443e0e"
+    },
+    {
+      "file": "adata_shadow/shadow.py",
+      "bytes": 17160,
+      "sha256": "fc2e5eb467841118127981f2a52e529161d6d26367ebb7d903552663ed811fd6",
+      "portable_path_rewrite": false
+    },
+    {
+      "file": "adata_shadow/test_shadow.py",
+      "bytes": 4666,
+      "sha256": "6be3a8b76d7cd82834abae69ef5ae168ee70e8a874ece04b846037a85eef9868",
+      "portable_path_rewrite": false
+    },
+    {
+      "file": "adata_shadow/requirements.lock.txt",
+      "bytes": 252,
+      "sha256": "d00afd8b5125880c8b72272d8c5951e37c2bdcece6d7da820df06fb2e2c8ca29",
+      "portable_path_rewrite": false
     }
   ],
   "excluded_allowlist_items": [
@@ -476,7 +494,7 @@
       "reason": "remaining absolute-drive path"
     }
   ],
-  "python_syntax_checked": 61,
+  "python_syntax_checked": 63,
   "generated_documents": [
     "docs/historical_aggregates.json",
     "docs/historical_summary.html",
@@ -490,7 +508,8 @@
     "No network or Git operation performed during export.",
     "Portable path rewrites are limited to these copies; original project unchanged.",
     "Aggregate report includes all four completed and independently audited V7 continuous runs.",
-    "Historical adapters not executed from export."
+    "Historical adapters not executed from export.",
+    "2027-01-02: AData public source, synthetic offline regression tests, and aggregate findings only; no raw reports or private deployment artifacts."
   ],
   "v7_completion": {
     "all_four_complete": true,
@@ -512,8 +531,13 @@
     },
     {
       "file": "README.md",
-      "bytes": 5675,
-      "sha256": "0b49cadda061908eeef2786ecf45a541a9bdffc17c977a6fed4dee52392721a9"
+      "bytes": 8886,
+      "sha256": "9597775ff554ca1fd7d20878c485a4a8a18bd72cf263de84acfe8acd42c9dbe2"
+    },
+    {
+      "file": "adata_shadow/README.md",
+      "bytes": 3247,
+      "sha256": "b934551f0f1ea2a627927aef84335b16521e53d760ec24b634bf3927f7f56856"
     }
   ]
 }

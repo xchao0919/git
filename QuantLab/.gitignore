@@ -83,6 +83,11 @@
 !/training_100/config.json
 !/training_100/train.py
 
+!/adata_shadow/shadow.py
+!/adata_shadow/test_shadow.py
+!/adata_shadow/requirements.lock.txt
+!/adata_shadow/README.md
+
 # Sensitive/generated artifacts remain ignored, even under reviewed directories.
 **/.env*
 **/.venv*/
